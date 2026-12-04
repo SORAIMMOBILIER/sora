@@ -46,14 +46,15 @@ function slugVilla(nom: string): string {
 }
 
 // Tags validés par Steven le 04/12/2026 (01h45).
-function computeTags(formType: string, document: string, villa: string): string[] {
-  const tags = ["site-web"]
+function computeTags(formType: string, document: string, villa: string, langueSite: string): string[] {
+  // Langue du site sur lequel le lead a rempli le formulaire (pages /en/... = anglais)
+  const tags = ["site-web", langueSite === "en" ? "ENGLISH" : "FRANÇAIS"]
   if (formType === "contact") {
     tags.push("site-contact")
     return tags
   }
   const doc = document.toLowerCase()
-  if (doc.startsWith("fiche villa")) {
+  if (doc.startsWith("fiche villa") || doc.startsWith("villa sheet")) {
     tags.push("site-fiche-villa")
     if (villa) tags.push(`villa-${slugVilla(villa)}`)
   } else if (doc.includes("serangan")) {
@@ -65,10 +66,12 @@ function computeTags(formType: string, document: string, villa: string): string[
 }
 
 function acTags(tags: string[]): string[] {
+  // ENGLISH / FRANÇAIS suivent aussi dans ActiveCampaign (mails dans la bonne langue)
   const out: string[] = []
   if (tags.includes("site-dossier-seseh")) out.push("DOSSIER-SESEH")
   if (tags.includes("site-dossier-serangan")) out.push("DOSSIER-SERANGAN")
   for (const t of tags) if (t.startsWith("villa-")) out.push(t)
+  for (const t of ["ENGLISH", "FRANÇAIS"]) if (tags.includes(t)) out.push(t)
   return out
 }
 
@@ -241,11 +244,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Champs requis manquants." }, { status: 400 })
   }
 
-  const tags = computeTags(formType, document, villa)
+  const langueSite = str(body.langue_site, 5) === "en" ? "en" : "fr"
+  const tags = computeTags(formType, document, villa, langueSite)
   const now = new Date().toISOString()
 
   const details = [
     `appareil: ${str(body.appareil, 40)}`,
+    `langue du site: ${langueSite === "en" ? "anglais" : "français"}`,
     `langue: ${str(body.langue, 40)}`,
     `fuseau: ${str(body.fuseau, 60)}`,
     `date d'envoi: ${str(body.date_envoi, 40) || now}`,

@@ -63,12 +63,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    ...staticRoutes.map((route) => ({
-      url: toUrl(route.path),
-      lastModified: new Date(),
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    })),
+    ...staticRoutes.flatMap((route) => {
+      const en = route.path === "/" ? "/en" : `/en${route.path}`
+      const languages = { fr: toUrl(route.path), en: toUrl(en) }
+      return [
+        { url: toUrl(route.path), lastModified: new Date(), changeFrequency: route.changeFrequency, priority: route.priority, alternates: { languages } },
+        { url: toUrl(en), lastModified: new Date(), changeFrequency: route.changeFrequency, priority: route.priority, alternates: { languages } },
+      ]
+    }),
     // Anciens articles du blog (Sanity), toujours en ligne sur /blog/<slug>.
     ...posts.flatMap((post) => {
       const slug = cleanSlug(post.slug)

@@ -78,10 +78,14 @@ const nextConfig: NextConfig = {
       // Adresses .html de l'aperçu vers les adresses propres
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/:page(blog|calculateur|confidentialite|contact|conventions-fiscales-indonesie|equipe|espace-client|faq|garanties|mentions-legales|methode|projet-serangan|realisation-canggu|realisation-pererenan|realisation-uluwatu|ressources|seseh-maison|seseh-revenus|seseh|temoignages).html", destination: "/:page", permanent: true },
-      // Anglais : pas encore de version anglaise, sauf les 2 pages des pubs Meta (gardées)
-      { source: "/en", destination: "/", permanent: true },
-      { source: "/en/founders", destination: "/equipe", permanent: true },
-      { source: "/en/:path((?!home-seseh-bali$|villa-seseh-bali$).*)", destination: "/:path", permanent: true },
+      // Anglais (04/12/2026) : version anglaise complète sous /en/...
+      { source: "/en/index.html", destination: "/en", permanent: true },
+      { source: "/en/:page(blog|calculateur|confidentialite|contact|conventions-fiscales-indonesie|equipe|espace-client|faq|garanties|mentions-legales|methode|projet-serangan|realisation-canggu|realisation-pererenan|realisation-uluwatu|ressources|seseh-maison|seseh-revenus|seseh|temoignages).html", destination: "/en/:page", permanent: true },
+      { source: "/en/founders", destination: "/en/equipe", permanent: true },
+      // Anciennes adresses anglaises de l'ancien site : articles vers le blog FR (pas encore d'articles EN),
+      // le reste vers la page d'accueil anglaise.
+      { source: "/en/blog/:slug*", destination: "/blog/:slug*", permanent: false },
+      { source: "/en/:path((?!(?:blog|calculateur|confidentialite|contact|conventions-fiscales-indonesie|equipe|espace-client|faq|garanties|mentions-legales|methode|projet-serangan|realisation-canggu|realisation-pererenan|realisation-uluwatu|ressources|seseh-maison|seseh-revenus|seseh|temoignages|home-seseh-bali|villa-seseh-bali|index\\.html)$).+)", destination: "/en", permanent: true },
     ];
   },
   // Le français n'a pas de préfixe (URLs actuelles inchangées) ; /en/...
@@ -114,6 +118,27 @@ const nextConfig: NextConfig = {
         { source: "/seseh-revenus", destination: "/seseh-revenus.html" },
         { source: "/seseh", destination: "/seseh.html" },
         { source: "/temoignages", destination: "/temoignages.html" },
+        { source: "/en", destination: "/en/index.html" },
+        { source: "/en/blog", destination: "/en/blog.html" },
+        { source: "/en/calculateur", destination: "/en/calculateur.html" },
+        { source: "/en/confidentialite", destination: "/en/confidentialite.html" },
+        { source: "/en/contact", destination: "/en/contact.html" },
+        { source: "/en/conventions-fiscales-indonesie", destination: "/en/conventions-fiscales-indonesie.html" },
+        { source: "/en/equipe", destination: "/en/equipe.html" },
+        { source: "/en/espace-client", destination: "/en/espace-client.html" },
+        { source: "/en/faq", destination: "/en/faq.html" },
+        { source: "/en/garanties", destination: "/en/garanties.html" },
+        { source: "/en/mentions-legales", destination: "/en/mentions-legales.html" },
+        { source: "/en/methode", destination: "/en/methode.html" },
+        { source: "/en/projet-serangan", destination: "/en/projet-serangan.html" },
+        { source: "/en/realisation-canggu", destination: "/en/realisation-canggu.html" },
+        { source: "/en/realisation-pererenan", destination: "/en/realisation-pererenan.html" },
+        { source: "/en/realisation-uluwatu", destination: "/en/realisation-uluwatu.html" },
+        { source: "/en/ressources", destination: "/en/ressources.html" },
+        { source: "/en/seseh-maison", destination: "/en/seseh-maison.html" },
+        { source: "/en/seseh-revenus", destination: "/en/seseh-revenus.html" },
+        { source: "/en/seseh", destination: "/en/seseh.html" },
+        { source: "/en/temoignages", destination: "/en/temoignages.html" },
       ],
       afterFiles: [
         // Pages des pubs Meta : slug anglais conservé.
