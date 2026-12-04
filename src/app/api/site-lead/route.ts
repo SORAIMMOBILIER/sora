@@ -210,7 +210,7 @@ async function sendToGhlApi(token: string, p: Record<string, string>, tags: stri
       source: "Site web",
       name: `${p.first_name} ${p.last_name}`.trim(),
       assignedTo: SETTER_USER_ID,
-      ...(produit ? { customFields: [{ id: CF_OPP_PRODUIT, field_value: produit }] } : {}),
+      ...(produit ? { customFields: [{ id: CF_OPP_PRODUIT, fieldValue: produit }] } : {}),
     })
     if (!opp.ok) return `error-opportunity-${opp.status}`
   }
