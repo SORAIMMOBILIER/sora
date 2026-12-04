@@ -64,7 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes.flatMap((route) => {
-      const en = route.path === "/" ? "/en" : `/en${route.path}`
+      const EN: Record<string, string> = { "/blog": "/en/blog", "/calculateur": "/en/calculator", "/confidentialite": "/en/privacy", "/contact": "/en/contact", "/conventions-fiscales-indonesie": "/en/indonesia-tax-treaties", "/equipe": "/en/team", "/espace-client": "/en/client-area", "/faq": "/en/faq", "/garanties": "/en/guarantees", "/mentions-legales": "/en/legal-notice", "/methode": "/en/approach", "/projet-serangan": "/en/serangan-project", "/realisation-canggu": "/en/canggu-oasis", "/realisation-pererenan": "/en/pererenan-villas", "/realisation-uluwatu": "/en/uluwatu-ocean-view", "/ressources": "/en/resources", "/seseh-maison": "/en/seseh-home", "/seseh-revenus": "/en/seseh-income", "/seseh": "/en/seseh", "/temoignages": "/en/testimonials" }
+      const en = route.path === "/" ? "/en" : EN[route.path] ?? `/en${route.path}`
       const languages = { fr: toUrl(route.path), en: toUrl(en) }
       return [
         { url: toUrl(route.path), lastModified: new Date(), changeFrequency: route.changeFrequency, priority: route.priority, alternates: { languages } },
