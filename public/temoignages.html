@@ -430,7 +430,7 @@ s.seen=now;s.pages=(s.pages||0)+1;s.path=(s.path||[]).concat(page).slice(-20);
 if(hit.fbclid)s.fbc='fb.1.'+Date.now()+'.'+hit.fbclid;
 put(s);
 function ck(n){var m=D.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
-function icp(s){var pg=function(x){x=(x||'').replace(/\.html$/,'');return x==='seseh-maison'?'ICP A':x==='seseh-revenus'?'ICP B':''};
+function icp(s){var pg=function(x){x=(x||'').replace(/\.html$/,'');return (x==='seseh-maison'||x==='seseh-home')?'ICP A':(x==='seseh-revenus'||x==='seseh-income')?'ICP B':''};
   var cur=pg(location.pathname.split('/').pop());if(cur)return cur;var p=s.path||[];for(var i=p.length-1;i>=0;i--){var v=pg(p[i]);if(v)return v}return ''}
 function fields(){var s=get(),f=s.first||{},l=s.last||{};
   return{profil_icp:icp(s),langue_site:(document.documentElement.lang||'fr'),
