@@ -6,9 +6,13 @@ import { normalizePhone } from "@/lib/phone"
 // et page Contact. Les pages statiques de /public envoient ici leurs données
 // (window.SORA_DOC_ENDPOINT = "/api/site-lead").
 //
-// 1) GHL : envoi au webhook entrant d'une automatisation GHL (variable
-//    GHL_SITE_WEBHOOK_URL). C'est GHL qui crée ou met à jour le contact, pose
-//    les tags, remplit les champs et crée la carte « Setting leads Meta ».
+// 1) GHL, par l'API (variable GHL_API_TOKEN : jeton « Private Integration »
+//    créé et saisi par Steven) : crée ou met à jour le contact, pose les tags,
+//    remplit les champs, ajoute une note avec le message et crée la carte
+//    « Setting leads Meta » à l'étape Nouveau Lead, attribuée à la setter.
+//    Gratuit (pas de crédit Make, pas de fonction premium GHL).
+//    Secours : si GHL_API_TOKEN est absent, envoi au webhook entrant
+//    GHL_SITE_WEBHOOK_URL s'il existe.
 // 2) ActiveCampaign : seulement si AC_SITE_SYNC vaut "on". Crée ou met à jour
 //    le contact et pose les tags (DOSSIER-SESEH, DOSSIER-SERANGAN, villa-…)
 //    qui déclenchent les e-mails d'envoi des documents. Désactivé par défaut
@@ -104,6 +108,115 @@ async function syncActiveCampaign(email: string, firstName: string, lastName: st
   return "ok"
 }
 
+// ---- GHL ----
+const GHL_API = "https://services.leadconnectorhq.com"
+const GHL_LOCATION = "ezmtOjPLa3NhQc4BASYF"
+const SETTING_PIPELINE = "MS0xHCMwGBGfuVLjZoS5"
+const STAGE_NOUVEAU_LEAD = "81f44b6d-e8ff-4454-8c3e-24def1403cd0"
+// Setter qui reçoit les nouveaux leads (même attribution que les leads Meta).
+const SETTER_USER_ID = process.env.GHL_SETTER_USER_ID || "QK8XjxXbo8Aed3dQlnZU"
+
+// Identifiants des champs personnalisés GHL (créés le 04/12/2026).
+const CF: Record<string, string> = {
+  document_demande: "p1yCo839lxVqoC56YsvM",
+  lot_demande: "6IrDC5vt0q16EKpcFilK",
+  message_du_site: "isluPGmsPXw2j2atNTIr",
+  projet_declare: "xoLePZ3xKvE72lZNbcev",
+  profil_icp: "jyyqYPgAEqjCOYz0Xh4c",
+  source_1re_visite: "KkWVlZ0g4XIflsXjs4uF",
+  type_1re_visite: "cKLrMoFGFpGrWcIhxIGd",
+  campagne_1re_visite: "rQ3LOjKIP30Wy458sosT",
+  annonce_1re_visite: "yuDGAqNPhUe62b6Bf6Gr",
+  mot_cle_pub: "0ZrkiavFfZ6VSdVzj9km",
+  source_derniere_visite: "aqqhdPr2zQpdveHJ35SM",
+  type_derniere_visite: "MJbQz6kX7oSDE4lb1vnE",
+  campagne_derniere_visite: "7EkDzgzKSpgaiMLBBa5g",
+  site_origine: "qXJNknJpIYiHABvk8ODh",
+  page_entree: "IVMcNkMS8yJRJPu62p5l",
+  page_formulaire: "IxCmiEsqmtHvjNL8NHBr",
+  parcours: "Ge7DgC4BR7f3FClMDtvw",
+  nb_visites: "gwHp3ufuNHvO5UFAUkEX",
+  nb_pages_vues: "HkVZ7fZjmzda6RLfY9o3",
+  gclid: "5TboWxr3d1mem8F6Usqq",
+  fbc: "W2LXYej1eDzOZEVPsOP2",
+  fbp: "D2eobxq6MUtwiyvVa85K",
+  details_techniques: "qVYtz3U2W6fn5c6Ii7LQ",
+}
+const CF_OPP_PRODUIT = "5h3xHawltTSGRlBz6IYe"
+const PRODUITS = ["Élégance", "Prestige", "Signature", "Exception", "Green River"]
+
+async function ghl(path: string, token: string, method: string, body?: unknown) {
+  const res = await postWithTimeout(`${GHL_API}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Version: "2021-07-28",
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  const data = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, data }
+}
+
+async function sendToGhlApi(token: string, p: Record<string, string>, tags: string[]): Promise<string> {
+  const customFields = Object.entries(CF)
+    .filter(([k]) => p[k])
+    .map(([k, id]) => ({ id, fieldValue: p[k] }))
+
+  const up = await ghl("/contacts/upsert", token, "POST", {
+    locationId: GHL_LOCATION,
+    firstName: p.first_name,
+    lastName: p.last_name,
+    email: p.email,
+    phone: p.phone,
+    source: "Site web",
+    customFields,
+  })
+  const contactId: string | undefined = up.data?.contact?.id
+  if (!up.ok || !contactId) return `error-contact-${up.status}`
+  const isNew = up.data?.new === true
+
+  // Tags ajoutés sans retirer ceux déjà présents.
+  await ghl(`/contacts/${contactId}/tags`, token, "POST", { tags })
+  if (isNew) await ghl(`/contacts/${contactId}`, token, "PUT", { assignedTo: SETTER_USER_ID })
+
+  const noteLines = [
+    `Demande depuis le site : ${p.form_type === "contact" ? "page Contact" : p.document_demande || "document"}`,
+    p.villa ? `Villa : ${p.villa}${p.lot_demande ? ` (lot ${p.lot_demande})` : ""}` : "",
+    p.projet_declare ? `Projet : ${p.projet_declare}` : "",
+    p.message_du_site ? `Message : ${p.message_du_site}` : "",
+    p.profil_icp ? `Profil : ${p.profil_icp}` : "",
+    p.parcours ? `Parcours : ${p.parcours}` : "",
+  ].filter(Boolean)
+  await ghl(`/contacts/${contactId}/notes`, token, "POST", { body: noteLines.join("\n") })
+
+  // Carte Setting : seulement si le contact n'en a pas déjà une ouverte.
+  const search = await ghl(
+    `/opportunities/search?location_id=${GHL_LOCATION}&contact_id=${contactId}&pipeline_id=${SETTING_PIPELINE}&status=open`,
+    token,
+    "GET",
+  )
+  const hasOpen = Array.isArray(search.data?.opportunities) && search.data.opportunities.length > 0
+  if (!hasOpen) {
+    const produit = PRODUITS.find((x) => x.toLowerCase() === (p.villa || "").toLowerCase())
+    const opp = await ghl("/opportunities/", token, "POST", {
+      pipelineId: SETTING_PIPELINE,
+      pipelineStageId: STAGE_NOUVEAU_LEAD,
+      locationId: GHL_LOCATION,
+      contactId,
+      status: "open",
+      source: "Site web",
+      name: `${p.first_name} ${p.last_name}`.trim(),
+      assignedTo: SETTER_USER_ID,
+      ...(produit ? { customFields: [{ id: CF_OPP_PRODUIT, field_value: produit }] } : {}),
+    })
+    if (!opp.ok) return `error-opportunity-${opp.status}`
+  }
+  return "ok"
+}
+
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req)
   if (isRateLimited(ip)) {
@@ -182,23 +295,27 @@ export async function POST(req: NextRequest) {
 
   console.log("[site-lead]", JSON.stringify({ email, formType, tags, document }))
 
-  let ghl = "missing"
+  let ghlStatus = "missing"
+  const token = process.env.GHL_API_TOKEN
   const webhookUrl = process.env.GHL_SITE_WEBHOOK_URL
-  if (webhookUrl) {
-    try {
+  try {
+    if (token) {
+      ghlStatus = await sendToGhlApi(token, payload as Record<string, string>, tags)
+    } else if (webhookUrl) {
       const res = await postWithTimeout(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       })
-      ghl = res.ok ? "ok" : `error-${res.status}`
-    } catch (err) {
-      console.error("[site-lead] Échec de l'envoi à GHL", err)
-      ghl = "error"
+      ghlStatus = res.ok ? "ok" : `error-${res.status}`
+    } else {
+      console.error("[site-lead] Ni GHL_API_TOKEN ni GHL_SITE_WEBHOOK_URL")
     }
-  } else {
-    console.error("[site-lead] Variable GHL_SITE_WEBHOOK_URL manquante")
+  } catch (err) {
+    console.error("[site-lead] Échec de l'envoi à GHL", err)
+    ghlStatus = "error"
   }
+  if (ghlStatus !== "ok") console.error("[site-lead] GHL:", ghlStatus)
 
   let ac = "off"
   try {
@@ -208,8 +325,8 @@ export async function POST(req: NextRequest) {
     ac = "error"
   }
 
-  if (ghl !== "ok") {
-    return NextResponse.json({ ok: false, ghl, ac }, { status: 502 })
+  if (ghlStatus !== "ok") {
+    return NextResponse.json({ ok: false, ghl: ghlStatus, ac }, { status: 502 })
   }
-  return NextResponse.json({ ok: true, ghl, ac })
+  return NextResponse.json({ ok: true, ghl: ghlStatus, ac })
 }
