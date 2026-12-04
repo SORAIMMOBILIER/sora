@@ -139,10 +139,20 @@ async function syncActiveCampaign(
   if (!res.ok) return "error"
   const contactId = (await res.json())?.contact?.id
   if (!contactId) return "error"
+  // Tags déjà posés sur le contact : AC ne relance une automatisation « tag ajouté »
+  // que si le tag est nouveau. On retire donc d'abord le tag déclencheur s'il est
+  // déjà là (ex. un lead qui demande une 2e fiche villa), pour que le mail reparte.
+  const existing = await fetch(`${acUrl}/api/3/contacts/${contactId}/contactTags`, { headers })
+  const contactTags: { id: string; tag: string }[] = existing.ok ? (await existing.json())?.contactTags || [] : []
+  const declencheurs = /^(DOSSIER-SESEH|DOSSIER-SERANGAN|FICHE-VILLA)(-EN)?$/
   for (const name of tags) {
     const search = await fetch(`${acUrl}/api/3/tags?search=${encodeURIComponent(name)}`, { headers })
     const found = search.ok ? ((await search.json())?.tags || []).find((t: { tag?: string }) => t.tag === name) : null
     if (!found?.id) continue
+    if (declencheurs.test(name)) {
+      const deja = contactTags.find((ct) => String(ct.tag) === String(found.id))
+      if (deja) await fetch(`${acUrl}/api/3/contactTags/${deja.id}`, { method: "DELETE", headers })
+    }
     await fetch(`${acUrl}/api/3/contactTags`, {
       method: "POST",
       headers,
