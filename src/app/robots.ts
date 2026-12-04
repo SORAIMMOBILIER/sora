@@ -9,11 +9,33 @@ const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.sora-im
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/studio/", "/merci", "/merci/"],
-    },
+    // Moteurs de recherche et assistants IA (ChatGPT, Claude, Perplexity, Gemini,
+    // Apple, Bing/Copilot) : autorisés explicitement à lire le site, pour que SORA
+    // puisse être cité dans leurs réponses. Résumé pour les IA : /llms.txt
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/studio/", "/merci", "/merci/"],
+      },
+      {
+        userAgent: [
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "Claude-User",
+          "Claude-SearchBot",
+          "PerplexityBot",
+          "Perplexity-User",
+          "Google-Extended",
+          "Applebot-Extended",
+          "Bingbot",
+        ],
+        allow: "/",
+        disallow: ["/api/", "/studio/", "/merci", "/merci/"],
+      },
+    ],
     sitemap: new URL("/sitemap.xml", siteUrl).toString(),
     host: siteUrl.origin,
   }
