@@ -50,12 +50,38 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/seseh", destination: "/realisations/seseh", permanent: true },
-      { source: "/vsl", destination: "/villas-ssv", permanent: true },
-      { source: "/webinaire", destination: "/live-SSV", permanent: true },
+      // --- Anciennes redirections conservées ---
+      { source: "/vsl", destination: "/seseh", permanent: true },
+      { source: "/webinaire", destination: "/", permanent: true },
       { source: "/replay", destination: "/SSV/allez-plus-loin", permanent: true },
       { source: "/SSV/allez-plus-loins", destination: "/SSV/allez-plus-loin", permanent: true },
       { source: "/lgen-contact", destination: "https://wa.me/33623676723?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20un%20projet%20d%27investissement%20%C3%A0%20Bali%2C%20j%27aimerais%20en%20savoir%20plus%20sur%20ce%20que%20vous%20avez%20%C3%A0%20proposer", permanent: true },
+      // --- Nouveau site (04/12/2026) : anciennes adresses vers les nouvelles pages ---
+      { source: "/fondateurs", destination: "/equipe", permanent: true },
+      { source: "/fonctionnement", destination: "/methode", permanent: true },
+      { source: "/partenaires", destination: "/contact", permanent: true },
+      { source: "/villas-ssv", destination: "/seseh", permanent: true },
+      { source: "/realisations/seseh", destination: "/seseh", permanent: true },
+      { source: "/realisations/seseh/:villa", destination: "/seseh#villas", permanent: true },
+      { source: "/realisations/serangan", destination: "/projet-serangan", permanent: true },
+      { source: "/realisations/canggu", destination: "/realisation-canggu", permanent: true },
+      { source: "/realisations/uluwatu", destination: "/realisation-uluwatu", permanent: true },
+      { source: "/realisations/canggu-residence-2024", destination: "/realisation-pererenan", permanent: true },
+      { source: "/realisations", destination: "/#projets", permanent: true },
+      { source: "/realisations/:path*", destination: "/#projets", permanent: true },
+      { source: "/ebook", destination: "/", permanent: true },
+      { source: "/masterclass", destination: "/", permanent: true },
+      { source: "/events", destination: "/", permanent: true },
+      { source: "/events/:path*", destination: "/", permanent: true },
+      { source: "/live-ssv", destination: "/", permanent: true },
+      { source: "/live-SSV", destination: "/", permanent: true },
+      // Adresses .html de l'aperçu vers les adresses propres
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/:page(blog|calculateur|confidentialite|contact|conventions-fiscales-indonesie|equipe|espace-client|faq|garanties|mentions-legales|methode|projet-serangan|realisation-canggu|realisation-pererenan|realisation-uluwatu|ressources|seseh-maison|seseh-revenus|seseh|temoignages).html", destination: "/:page", permanent: true },
+      // Anglais : pas encore de version anglaise, sauf les 2 pages des pubs Meta (gardées)
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/founders", destination: "/equipe", permanent: true },
+      { source: "/en/:path((?!home-seseh-bali$|villa-seseh-bali$).*)", destination: "/:path", permanent: true },
     ];
   },
   // Le français n'a pas de préfixe (URLs actuelles inchangées) ; /en/...
@@ -63,17 +89,39 @@ const nextConfig: NextConfig = {
   // l'arborescence — le middleware pose le cookie de langue avant que ça
   // n'arrive ici.
   async rewrites() {
-    return [
-      // Exception explicite AVANT la règle générique /en/:path* : la page
-      // "/fondateurs" est servie en anglais sur "/en/founders" (mot plus
-      // naturel pour le référencement anglophone), pas "/en/fondateurs".
-      // Voir la même table dans src/components/localized-link.tsx.
-      { source: "/en/founders", destination: "/fondateurs" },
-      // Landing page Meta : même logique, slug anglais distinct.
-      { source: "/en/home-seseh-bali", destination: "/maison-seseh-bali" },
-      { source: "/en", destination: "/" },
-      { source: "/en/:path*", destination: "/:path*" },
-    ];
+    return {
+      // Nouveau site (04/12/2026) : pages HTML statiques dans /public,
+      // servies sous des adresses propres (sans .html).
+      beforeFiles: [
+        { source: "/", destination: "/index.html" },
+        { source: "/blog", destination: "/blog.html" },
+        { source: "/calculateur", destination: "/calculateur.html" },
+        { source: "/confidentialite", destination: "/confidentialite.html" },
+        { source: "/contact", destination: "/contact.html" },
+        { source: "/conventions-fiscales-indonesie", destination: "/conventions-fiscales-indonesie.html" },
+        { source: "/equipe", destination: "/equipe.html" },
+        { source: "/espace-client", destination: "/espace-client.html" },
+        { source: "/faq", destination: "/faq.html" },
+        { source: "/garanties", destination: "/garanties.html" },
+        { source: "/mentions-legales", destination: "/mentions-legales.html" },
+        { source: "/methode", destination: "/methode.html" },
+        { source: "/projet-serangan", destination: "/projet-serangan.html" },
+        { source: "/realisation-canggu", destination: "/realisation-canggu.html" },
+        { source: "/realisation-pererenan", destination: "/realisation-pererenan.html" },
+        { source: "/realisation-uluwatu", destination: "/realisation-uluwatu.html" },
+        { source: "/ressources", destination: "/ressources.html" },
+        { source: "/seseh-maison", destination: "/seseh-maison.html" },
+        { source: "/seseh-revenus", destination: "/seseh-revenus.html" },
+        { source: "/seseh", destination: "/seseh.html" },
+        { source: "/temoignages", destination: "/temoignages.html" },
+      ],
+      afterFiles: [
+        // Pages des pubs Meta : slug anglais conservé.
+        { source: "/en/home-seseh-bali", destination: "/maison-seseh-bali" },
+        { source: "/en/villa-seseh-bali", destination: "/villa-seseh-bali" },
+      ],
+      fallback: [],
+    };
   },
 };
 

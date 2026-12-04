@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SORA Immobilier, accueil</title>
+<meta name="description" content="Votre villa à Bali, à votre image, qui vous rapporte même quand vous n&#x27;y êtes pas. SORA sélectionne les terrains, conçoit et gère votre villa, de la première location à la revente.">
+<link rel="canonical" href="https://www.sora-immobilier.com/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SORA Immobilier">
+<meta property="og:title" content="SORA Immobilier, accueil">
+<meta property="og:description" content="Votre villa à Bali, à votre image, qui vous rapporte même quand vous n&#x27;y êtes pas. SORA sélectionne les terrains, conçoit et gère votre villa, de la première location à la revente.">
+<meta property="og:url" content="https://www.sora-immobilier.com/">
+<meta property="og:image" content="https://www.sora-immobilier.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:eightly;src:url(fonts/eightly-medium.otf) format('opentype');font-weight:300 700;font-style:normal;font-display:swap}
+
+/* VOICE: immobilier de luxe, sobre et assuré
+   IDEA: une brochure SORA qu'on feuillette
+   PICTURE: les nouveaux rendus de Seseh, plein cadre
+   COLOUR and TYPE: crème, lin, taupe, anthracite ; Cormorant (en attendant Eightly Teenage) et Hanken Grotesk
+   LAYOUT: bandes pleine largeur, contenu à 1240 px, une colonne sur téléphone */
+:root{color-scheme:light;--creme:#F9F8F4;--lin:#DEDACF;--taupe:#A3968D;--ink:#262626;--gris:#4A4A4A;--label:#6E625A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:eightly,Georgia,serif;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--label)}
+h2{margin:0 0 36px;font-family:eightly,Georgia,serif;font-weight:500;font-size:clamp(34px,4.2vw,50px);line-height:1.08}
+.band{padding:clamp(64px,8vw,104px) 0}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px max(5vw,20px);color:#fff;transition:background .3s,color .3s}
+header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 0 var(--lin)}
+.logo{display:inline-block;color:inherit;text-decoration:none}
+nav{display:flex;gap:22px;font-size:14px;letter-spacing:.02em}nav a{white-space:nowrap}
+nav a{text-decoration:none}
+.hbtn{text-decoration:none;font-size:14px;border:1px solid currentColor;padding:11px 20px;border-radius:999px;white-space:nowrap}
+.burger{display:none;background:none;border:0;color:inherit;padding:10px}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,38,38,.5),rgba(38,38,38,.12) 35%,rgba(38,38,38,.8))}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px}
+.hero h1{margin:0 0 18px;max-width:none;font-family:eightly,Georgia,serif;font-weight:500;font-size:clamp(38px,4vw,56px);line-height:1.04}
+.hero p.lead{margin:0 0 36px;max-width:620px;font-size:18px;font-weight:300}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.stats{display:flex;flex-wrap:wrap;gap:44px}
+.stats b{display:block;font-family:eightly,Georgia,serif;font-weight:500;font-size:46px;line-height:1}
+.stats span{font-size:13px;letter-spacing:.08em}
+.cta{display:inline-block;background:var(--creme);color:var(--ink);text-decoration:none;font-weight:500;padding:18px 34px;border-radius:999px}
+.cta.dark{background:var(--ink);color:var(--creme)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.steps img{width:100%;height:300px;object-fit:cover}
+.steps .num{font-size:12px;letter-spacing:.14em;color:var(--label);margin:18px 0 6px}
+.steps h3{margin:0 0 10px;font-family:eightly,Georgia,serif;font-weight:500;font-size:26px;line-height:1.15}
+.steps p{margin:0;font-size:15px;color:var(--gris)}
+.strip{margin-top:52px;border-top:1px solid var(--lin);border-bottom:1px solid var(--lin);padding:22px 0;display:flex;flex-wrap:wrap;justify-content:space-around;gap:14px 28px;font-size:15px;letter-spacing:.04em;text-align:center}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.card{background:#fff;text-decoration:none;display:flex;flex-direction:column}
+.card img{width:100%;height:360px;object-fit:cover}
+.card .in{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta{font-size:12px;letter-spacing:.18em;color:var(--label)}
+.card .t{font-family:eightly,Georgia,serif;font-size:32px;line-height:1.1}
+.card p{margin:0;font-size:15px;color:var(--gris)}
+.card .go{margin-top:auto;align-self:flex-start;font-size:14px;letter-spacing:.08em;border:1px solid var(--ink);padding:11px 22px;border-radius:999px;text-decoration:none}
+.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.small .card img{height:230px}
+.small .card .t{font-size:26px}
+h3.sub{font-family:eightly,Georgia,serif;font-weight:500;font-size:34px;margin:64px 0 24px}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.duo a{position:relative;height:480px;overflow:hidden;color:#fff;text-decoration:none}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.duo a:hover img{transform:scale(1.03)}
+.duo a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,38,38,0) 35%,rgba(38,38,38,.82))}
+.duo .in{position:absolute;z-index:1;left:32px;right:32px;bottom:32px}
+.duo .t{font-family:eightly,Georgia,serif;font-size:clamp(26px,2.7vw,38px);line-height:1.05;margin-bottom:10px;white-space:nowrap}@media(max-width:520px){.duo .t{white-space:normal}}
+.duo p{margin:0 0 18px;font-weight:300;line-height:1.6;min-height:3.2em}@media(max-width:820px){.duo p{min-height:0}}
+.duo span{font-size:13px;letter-spacing:.14em;border-bottom:1px solid #fff;padding-bottom:4px}
+
+.testi{background:var(--lin)}
+.tgrid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 20px 44px;margin:-14px -20px -40px;scroll-padding:0 20px}.tgrid::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 clamp(220px,22vw,280px);scroll-snap-align:start;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink);color:#fff;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
+.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.78))}
+.tcard .play{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(249,248,244,.92);display:flex;align-items:center;justify-content:center}
+.tcard .who{position:absolute;z-index:1;left:16px;right:16px;bottom:16px}
+.tcard .who b{display:block;font-family:eightly,Georgia,serif;font-weight:500;font-size:22px}
+.tcard .who small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;height:4.35em;opacity:.9}.tcard .who b{line-height:1.2;height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.tnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;color:var(--ink)}.tnav button:hover{background:var(--ink);color:var(--creme)}
+.reinvest{margin:36px 0 0;font-family:eightly,Georgia,serif;font-size:32px}
+
+.fsec{background:var(--ink);color:var(--creme)}
+.fsec .eyebrow{color:var(--taupe)}
+.founders{display:flex;flex-direction:column;gap:36px;max-width:900px;margin:0 auto}
+.founder{display:grid;grid-template-columns:260px 1fr;border:1px solid #3a3a3a;background:#2e2e2e}
+.founder.rev{grid-template-columns:1fr 260px}
+.founder.rev img{order:2}
+.founder img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:top}
+.founder .tx{padding:36px 36px 28px}
+.founder .role{font-size:11px;letter-spacing:.18em;color:var(--taupe)}
+.founder .n{font-family:eightly,Georgia,serif;font-size:34px;margin:4px 0 14px}
+.founder p{margin:0 0 10px;font-size:14.5px;color:#d9d5cc}
+.sig{font-family:'Mrs Saint Delafield',cursive;font-size:44px;color:var(--creme);margin-top:8px;line-height:1}
+.together{margin:40px auto 0;max-width:900px;font-family:eightly,Georgia,serif;font-size:30px}
+@media(max-width:700px){.founder,.founder.rev{grid-template-columns:1fr}.founder.rev img{order:0}.founder img{min-height:0;height:340px}.founder .tx{padding:26px 22px}}
+
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.media a{text-decoration:none;display:block}
+.media .th{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+.media .th img{width:100%;height:100%;object-fit:cover}
+.media .th .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.media .k{font-size:11px;letter-spacing:.16em;color:var(--label);margin:12px 0 4px}
+.media .t{font-family:eightly,Georgia,serif;font-size:20px;line-height:1.2}
+.soon .th{background:linear-gradient(135deg,#1b2350,#2a1838 55%,#3a1420);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--creme);text-align:center;gap:2px;padding:10px}
+.soon .th img.tf1{width:30%;height:auto;object-fit:contain;border-radius:3px;margin-bottom:6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.soon .th>*{position:relative}
+.soon .th b{font-family:eightly,Georgia,serif;font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.1}
+.soon .th span{font-size:12px;letter-spacing:.2em}
+
+details{border-top:1px solid var(--lin);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--lin)}
+summary{font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--taupe)}
+details[open] summary:after{content:"–"}
+details p{margin:12px 0 0;color:var(--gris)}
+
+.final{background:var(--ink);color:var(--creme)}
+.final .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+.final h2{margin:0 0 12px;font-size:clamp(38px,4.6vw,56px)}
+.qr{width:132px;height:132px;padding:8px;box-sizing:border-box;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding-top:56px;padding-bottom:64px;font-size:14px;line-height:1.9;color:var(--gris)}
+footer a{text-decoration:none;display:block}
+footer a:hover{color:var(--ink)}
+
+.wa{position:fixed;right:24px;bottom:24px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25A244;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+@media(max-width:980px){nav,.hbtn{display:none}.burger{display:block}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:auto}.hero .wrap{padding-top:120px;padding-bottom:40px}.stats{gap:26px}.stats b{font-size:34px}.hero-row .cta{width:100%;text-align:center}.card img{height:260px}.duo a{height:400px}.wa{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.duo img{transition:none}}
+.hcli{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;white-space:nowrap;opacity:.9}.clink{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;border:1px solid var(--lin);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);margin-top:28px}.clink b{display:block;font-family:eightly,Georgia,serif;font-weight:500;font-size:24px}.clink small{font-size:14px;color:var(--gris)}.clink i{font-style:normal;font-size:22px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--creme);display:grid;place-items:center;flex:none}@media(max-width:980px){.hcli{display:none}}.card{position:relative;cursor:pointer;transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(38,38,38,.12)}.card .in p{margin-bottom:14px}.card .go:after{content:"";position:absolute;inset:0;z-index:1}.card:hover .go{background:var(--ink);color:var(--creme)}.card .tags{position:absolute;top:16px;right:16px;z-index:2;display:flex;gap:6px}.card .tags span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(249,248,244,.92);color:#262626;font-weight:500}.card .tags .hot{background:#1E6B4A;color:#fff}.card .tags .so{background:#A8322D;color:#fff;box-shadow:0 2px 10px rgba(168,50,45,.35)}.tmod{position:fixed;inset:0;z-index:2147483000;background:rgba(15,15,15,.92);display:none;align-items:center;justify-content:center;padding:20px}.tmod.open{display:flex}.tmod video{max-width:min(92vw,1100px);max-height:86vh;border-radius:14px;background:#000}.tmod>button{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#F9F8F4;font-size:22px;cursor:pointer}.tcard{cursor:pointer;font:inherit;text-align:left;border:0;padding:0}.reinvest{margin:48px auto 0;display:flex;align-items:center;justify-content:center;gap:26px;padding:30px 40px;border-top:1px solid rgba(38,38,38,.18);border-bottom:1px solid rgba(38,38,38,.18);max-width:760px;font-family:inherit;font-size:inherit}.reinvest b{font-family:eightly,Georgia,serif;font-weight:400;font-size:clamp(64px,8vw,104px);line-height:.9;color:#262626}.reinvest span{font-family:eightly,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:#262626}@media(max-width:520px){.reinvest{gap:16px;padding:22px 10px}}.duo a{box-shadow:0 10px 30px rgba(38,38,38,.10);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.duo a:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(38,38,38,.22)}.duo a img{transition:transform .8s}.duo a:hover img{transform:scale(1.04)}.duo a:hover span{border-color:#fff}.tcard{box-shadow:0 10px 30px rgba(38,38,38,.10);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.tcard:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(38,38,38,.22)}.tcard img{transition:transform .8s}.tcard:hover img{transform:scale(1.04)}.tcard .play,.tc .pl{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .35s}.tcard .play:before,.tc .pl:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(249,248,244,.9);opacity:0}.tcard:hover .play,.tc:hover .pl{background:#262626;transform:translate(-50%,-50%) scale(1.22)}.tc:hover .pl{transform:scale(1.22)}.tcard:hover .play path,.tc:hover .pl path{fill:#F9F8F4}.tcard .play path,.tc .pl path{transition:fill .35s}.tcard:hover .play:before,.tc:hover .pl:before{animation:tpulse 1.4s ease-out infinite}@keyframes tpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}.calc .cbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;background:#fff;border-radius:18px;padding:36px;align-items:center}.cin2 label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}.cin2 output{display:block;font-family:eightly,Georgia,serif;font-size:44px;line-height:1.1;margin:6px 0 14px}.cin2 input[type=range]{width:100%;accent-color:var(--ink);height:28px}.cscale{display:flex;justify-content:space-between;font-size:12px;color:var(--label);margin-top:2px}.cyear{margin-top:26px;padding-top:22px;border-top:1px solid var(--lin)}.cyear b{display:block;font-family:eightly,Georgia,serif;font-weight:500;font-size:34px;line-height:1.1}.cyear span{font-size:14px;color:var(--gris)}.cyear em{font-style:normal;color:var(--ink);font-weight:500}.cfloor{margin:16px 0 0;font-size:14px;color:var(--gris)}.ctab{width:100%;border-collapse:collapse;font-size:15px}.ctab th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);padding:0 0 12px}.ctab td{padding:16px 0;border-top:1px solid var(--lin)}.ctab td[data-y]{font-family:eightly,Georgia,serif;font-size:24px}.ctab td[data-r]{font-family:eightly,Georgia,serif;font-size:24px;color:#1E6B4A}.cdark .cbox{color:var(--ink)}@media(max-width:820px){.calc .cbox{grid-template-columns:1fr;padding:24px 20px;gap:28px}.cin2 output{font-size:36px}.ctab td[data-y],.ctab td[data-r]{font-size:19px}.ctab{font-size:13px}}.cvs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.cvs button{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--lin);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}.cvs button.on{background:var(--ink);color:var(--creme);border-color:var(--ink)}</style>
+<style>.ctab td{white-space:nowrap;padding-right:14px}.ctab td[data-y],.ctab td[data-v]{font-family:eightly,Georgia,serif;font-size:21px}.ctab td[data-r]{font-size:21px}.ctab td[data-v]{color:#8A6A3B}@media(max-width:700px){.ctab td[data-y],.ctab td[data-r],.ctab td[data-v]{font-size:16px}.ctab th{font-size:9px;letter-spacing:.08em}.ctab td{padding-right:8px}}main p,section p,section li,details p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}.final p,.blg p,.blg h2,.gseal span,.stats span,.stats p,.hero-row p,.cta p,.tile span,.cside span,.legal .todo{text-align:inherit;hyphens:manual;-webkit-hyphens:manual}@media(min-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px}}.final .wrap{flex-direction:column;justify-content:center;text-align:center;gap:30px}.final .wrap>div:first-child{max-width:none!important}.final h2{white-space:nowrap}@media(max-width:700px){.final h2{white-space:normal}}header.mo{background:var(--creme)!important;color:var(--ink)!important}header.mo nav{display:flex!important;position:fixed;left:0;right:0;top:74px;bottom:0;flex-direction:column;gap:6px;background:var(--creme);color:var(--ink);padding:24px max(5vw,20px);font-size:22px;margin:0;overflow:auto;z-index:19}header.mo nav a{padding:10px 0;border-bottom:1px solid var(--lin)}header.mo nav span{padding-top:14px;font-size:15px}nav span{white-space:nowrap}@media(max-width:1440px){header{gap:14px}nav{gap:15px;font-size:13.5px}}@media(max-width:1340px){.hcli{font-size:0!important;gap:0!important}.hcli svg{width:20px;height:20px}}@media(max-width:1220px){nav,.hbtn{display:none!important}.burger{display:block!important}.hcli{margin-left:auto}}</style><style>.cbox{grid-template-columns:1fr!important;gap:34px!important}.cin2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}.cin2>.cvs,.cin2>label,.cin2>output,.cin2>input,.cin2>.cscale{grid-column:1}.cin2>.cyear{grid-column:2;grid-row:1/3;margin-top:0;padding-top:0;border-top:0}.cin2>.cfloor{grid-column:2;grid-row:3/4}.cin2>.ctog{grid-column:2;grid-row:4/7}.ctab th{white-space:normal;vertical-align:bottom;padding-right:12px}@media(max-width:800px){.cin2{grid-template-columns:1fr}.cin2>*{grid-column:1!important;grid-row:auto!important}.cin2>.cyear{margin-top:26px;padding-top:22px;border-top:1px solid var(--lin)}}.ctog{display:grid;gap:10px;margin-top:22px}.tg{display:flex;align-items:center;gap:12px;font:inherit;font-size:14px;text-align:left;background:none;border:1px solid var(--lin);border-radius:12px;padding:12px 14px;cursor:pointer;color:inherit}.tg i{width:34px;height:20px;border-radius:99px;background:var(--lin);position:relative;flex:none;transition:background .25s}.tg i:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tg[aria-pressed=true]{border-color:var(--ink)}.tg[aria-pressed=true] i{background:var(--ink)}.tg[aria-pressed=true] i:after{transform:translateX(14px)}.ctab td small{display:block;font-family:inherit;font-size:11px;color:var(--label);white-space:nowrap}.ctab td[data-l],.ctab td[data-t]{font-family:eightly,Georgia,serif;font-size:19px}.ctab td[data-t]{font-weight:600}.ctab td[data-g]{font-family:eightly,Georgia,serif;font-size:19px;color:#1E6B4A}.ctab td[data-v]{font-family:eightly,Georgia,serif;font-size:19px;color:#8A6A3B}.ctab th{font-size:10px!important;letter-spacing:.1em!important}@media(max-width:700px){.ctab td[data-l],.ctab td[data-t],.ctab td[data-g],.ctab td[data-v]{font-size:14px}.ctab th{font-size:8px!important}.ctab td{padding-right:6px}}</style><style id="mobfix">
+.reinvest .mbr{display:none}
+@media(max-width:600px){.reinvest .mbr{display:inline}}
+@media(max-width:600px){
+.hero .wrap{padding-top:104px;padding-bottom:28px}
+.hero h1{font-size:min(6.4vw,26px)!important;line-height:1.1!important;margin-bottom:12px;text-wrap:wrap!important}
+.hero p.lead{font-size:14px;line-height:1.55;margin-bottom:22px}
+.hero:after{background:linear-gradient(180deg,rgba(20,20,20,.62),rgba(20,20,20,.45) 35%,rgba(20,20,20,.88))}
+.hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.hero .stats b{font-size:22px;white-space:nowrap;margin-bottom:4px}
+.hero .stats span{display:block;font-size:10px;letter-spacing:.02em;line-height:1.3;text-align:left}
+.hero-row{gap:20px}
+.hero .hnote{font-size:10.5px!important}
+h2.qrh{white-space:nowrap}
+.duo a{height:460px}
+.duo a:after{background:linear-gradient(180deg,rgba(38,38,38,.15) 0%,rgba(38,38,38,.55) 40%,rgba(38,38,38,.9))}
+.reinvest b{white-space:nowrap;font-size:50px}
+.reinvest span{font-size:20px}
+.founder img{width:180px;height:auto;aspect-ratio:4/5;object-position:50% 18%;margin:26px auto 0;border-radius:12px}
+#terrain .media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#terrain .media::-webkit-scrollbar{display:none}
+#terrain .media>*{flex:0 0 82%;scroll-snap-align:start}
+#simulateur .fine{font-size:10.5px;line-height:1.5}
+.final h2{white-space:nowrap}
+.final .fsub{white-space:nowrap;font-size:14.5px!important}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+<a class="logo" href="#"><svg viewBox="0 0 705 159" role="img" aria-label="SORA" style="height:22px;width:auto;display:block" fill="currentColor"><path d="M98.292 129.433C98.292 93.182 0 90.394 0 40.2C0 16.038 22.533 0 53.45 0C69.713 0 87.137 4.41602 100.855 14.878V49.726C85.509 29.046 62.976 8.14001 36.251 8.14001C18.359 8.14001 6.98001 17.666 6.98001 29.288C6.98001 63.218 105.272 66.232 105.272 118.989C105.272 143.618 83.899 158.254 49.968 158.254C31.141 158.254 13.96 154.08 0.0169983 143.618V108.77C15.345 129.451 38.121 150.131 67.635 150.131C86.93 150.131 98.309 141.765 98.309 129.451L98.292 129.433Z"/><path d="M164.659 79.239C164.659 30.899 195.333 0 241.578 0C287.823 0 318.497 30.899 318.497 79.239C318.497 127.58 287.823 158.237 241.578 158.237C195.333 158.237 164.659 127.563 164.659 79.239ZM199.282 114.555C218.802 137.556 240.418 149.403 260.388 149.403C271.317 149.403 282.003 145.68 291.062 138.024C316.384 117.119 314.063 80.157 283.857 43.924C264.337 20.922 242.496 8.83301 222.751 8.83301C211.597 8.83301 201.136 12.557 192.077 20.212C166.755 41.36 169.076 78.304 199.282 114.555Z"/><path d="M425.687 157.043H428.324V158.237H376.208V157.043H376.44C382.89 157.043 387.433 152.499 387.433 146.049V12.187C387.433 5.73701 382.89 1.19302 376.44 1.19302H376.208V0H445.768C477.322 0 498.365 21.042 498.365 52.347C498.365 83.653 477.803 104.927 446.979 104.927H434.792L456.298 108.757L486.178 148.205C492.039 155.867 505.492 157.043 511.942 157.043H512.173V158.237H446.48V157.043H449.117C458.436 157.274 461.304 152.268 455.567 144.856L425.456 104.945H410.15V141.524C410.15 150.842 416.369 157.061 425.687 157.061V157.043ZM410.15 102.557H426.649C456.048 102.557 475.647 82.958 475.647 53.559C475.647 22.485 455.567 2.173 425.456 2.173H410.15V102.575V102.557Z"/><path d="M589.71 122.883L583.74 138.421C579.446 149.665 584.703 157.06 596.891 157.06H599.529V158.254H563.195V157.06H563.426C569.877 157.06 576.096 152.997 578.252 146.778L633.243 0H635.88L689.677 146.778C691.833 152.997 698.052 157.06 704.503 157.06H704.735V158.254H646.875V157.06H649.263C661.451 157.06 666.708 149.647 662.645 138.421L657.157 122.883H589.746H589.71ZM623.656 32.039L590.191 120.726H656.177L623.656 32.039Z"/></svg></a>
+<nav aria-label="Menu principal"><a href="#projets">Nos projets</a><a href="/methode">Notre méthode</a><a href="/equipe">Notre équipe</a><a href="/ressources">Ressources</a><a href="/temoignages">Ils témoignent</a><a href="/faq">FAQ</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+<a class="hcli" href="/espace-client" aria-label="Espace client"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Espace client</a><a class="hbtn" href="/contact">Échangeons sur votre projet</a>
+<button class="burger" type="button" aria-label="Ouvrir le menu"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</header><script>(function(){var h=document.getElementById('top'),b=h&&h.querySelector('.burger');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('mo');b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');document.body.style.overflow=o?'hidden':''});h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('mo');document.body.style.overflow=''})})})();</script>
+
+<section class="hero">
+<video autoplay muted loop playsinline preload="metadata" poster="img/d/c-02.jpg" aria-label="Vidéo des villas SORA à Bali"><source src="media/header-site.mp4" type="video/mp4"></video>
+<div class="wrap">
+<p class="eyebrow" style="color:#fff;opacity:.85">SORA Immobilier</p>
+<h1>Votre villa à Bali, à votre image, qui vous rapporte même quand vous n'y êtes pas.</h1>
+<p class="lead">Nous sélectionnons les terrains, concevons et personnalisons votre villa avec vous, puis la gérons de la première location à la revente. Vous suivez chaque étape depuis chez vous, en toute sérénité.</p>
+<div class="hero-row">
+<div class="stats"><div><b>28</b><span>villas livrées</span></div><div><b>82 %</b><span>d'occupation</span></div><div><b>10,2 %</b><span>net sur un an*</span></div><div><b>93 %</b><span>de nos investisseurs réinvestissent</span></div></div>
+<a class="cta" href="/contact">Donnons vie à votre projet</a>
+</div>
+<p class="hnote" style="margin:14px 0 0;font-size:12px;opacity:.75;text-align:left">*De fin 2025 à fin 2026, sur nos villas en gestion. Les performances passées ne préjugent pas des performances futures.</p>
+</div>
+</section>
+
+<section class="band" id="methode">
+<div class="wrap">
+<p class="eyebrow">Notre méthode</p>
+<h2>Une équipe sur place, à chaque étape.</h2>
+<div class="steps">
+<article><img src="img/m-concevoir.jpg" style="object-position:center 30%" alt="Conception d'une villa avec le client"><div class="num">01 · CONCEVOIR</div><h3>Votre villa, pensée avec vous.</h3><p>Agencement, matières, mobilier, décoration : vous choisissez chaque détail avec Julie Chatelain, notre designer d'intérieur. Selon la villa, vous ajoutez un jacuzzi, un bain froid, des panneaux solaires ou une chambre de plus. Inclus dans le prix.</p></article>
+<article><img src="img/ec/ch-3.jpg" style="object-position:center" alt="Chantier d'une villa SORA à Bali"><div class="num">02 · CONSTRUIRE</div><h3>L'exigence de l'ingénieur, sur chaque chantier.</h3><p>Nos ingénieurs pilotent le chantier sur place et contrôlent chaque étape, des fondations aux finitions. Un point d'avancement chaque semaine. Garanties : 10 ans sur la structure, 5 ans sur la toiture, 1 an sur l'ensemble.</p></article>
+<article><img src="img/m-gerer.jpg" alt="Bain de fleurs préparé pour l'arrivée des voyageurs"><div class="num">03 · GÉRER</div><h3>Une gestion hôtelière, toute l'année.</h3><p>Mise en location, accueil des voyageurs, ménage, entretien, reversement des revenus : notre équipe orchestre chaque détail, 24 heures sur 24. Un compte rendu chaque mois, en toute transparence.</p></article>
+<article><img src="img/m-transmettre.jpg" alt="Terrasse et piscine d'une villa livrée"><div class="num">04 · TRANSMETTRE OU REVENDRE</div><h3>Votre patrimoine, dans la durée.</h3><p>Transmettre votre villa à vos enfants, la céder ou la faire évoluer : ce sont les parts de votre société qui se transmettent, simplement. Notre avocate française indépendante vous accompagne sur la transmission, la succession et le testament. Première consultation offerte.<br><a class="go" href="/contact" style="display:inline-block;margin-top:14px">Parler de transmission avec notre avocate</a></p></article>
+</div>
+<div class="strip"><span>Bureau à Pererenan</span><span>Gestion 24/7</span><span>Toutes nos villas livrées dans les délais annoncés</span></div>
+</div>
+</section>
+
+<section class="band" id="projets" style="padding-top:24px">
+<div class="wrap">
+<p class="eyebrow">Nos projets</p>
+<h2>En cours</h2>
+<div class="cards">
+<div class="card"><div class="tags"><span>En cours</span><span class="hot">En vente</span></div><img src="img/d/c-03.jpg" alt="Allée de Seseh Sunset Villas"><div class="in"><div class="meta">SESEH, BALI · LIVRAISON T3 2028</div><div class="t">Seseh Sunset Villas</div><p>20 villas avec piscine privée, à 300 m de la plage de Seseh.</p><a class="go" href="/seseh">Découvrir le projet</a></div></div>
+<div class="card"><div class="tags"><span>En cours</span><span class="hot">En vente</span></div><img src="img/serangan.jpg" alt="Serangan Palm Villas"><div class="in"><div class="meta">SUD DE LOMBOK · LIVRAISON EN 18 MOIS</div><div class="t">Serangan Palm Villas</div><p>6 villas sur mesure, à 50 m de la mer. À partir de 1 050 000 €.</p><a class="go" href="/projet-serangan">Découvrir le projet</a></div></div>
+</div>
+<h3 class="sub">Livrés</h3>
+<div class="cards small">
+<div class="card"><div class="tags"><span>Livré</span><span class="so">Sold out</span></div><img src="img/pererenan.jpg" alt="Villa Pererenan"><div class="in"><div class="meta">PERERENAN · LIVRÉ 2024</div><div class="t">Villa Pererenan</div><p>9 villas dans un quartier résidentiel, à 10 minutes de la mer. Pensées pour la longue durée et les familles expatriées.</p><a class="go" href="/realisation-pererenan">Découvrir</a></div></div>
+<div class="card"><div class="tags"><span>Livré</span><span class="so">Sold out</span></div><img src="img/canggu-photo.jpg" alt="Patio et bassin d'une villa livrée de Canggu Oasis"><div class="in"><div class="meta">CANGGU · LIVRÉ 2026</div><div class="t">Canggu Oasis</div><p>5 villas et 3 lofts au cœur de Canggu, vue sur les rizières. De 1 à 3 chambres, modulables.</p><a class="go" href="/realisation-canggu">Découvrir</a></div></div>
+<div class="card"><div class="tags"><span>Livré</span><span class="so">Sold out</span></div><img src="img/uluwatu.jpg" alt="Uluwatu Ocean View"><div class="in"><div class="meta">ULUWATU · LIVRÉ MARS 2026</div><div class="t">Uluwatu Ocean View</div><p>11 villas haut de gamme avec vue sur l'océan, de 1 à 3 chambres, à 5 minutes des plages.</p><a class="go" href="/realisation-uluwatu">Découvrir</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+<p class="eyebrow">Votre projet à Bali</p>
+<h2 class="qrh">Que recherchez-vous&nbsp;?</h2>
+<div class="duo">
+<a href="/seseh-maison"><img src="img/d/c-04.jpg" alt="Une mère et ses enfants devant une villa de Seseh Sunset Villas"><div class="in"><div class="t">Une villa d'exception</div><p>Signée par nos architectes, pensée avec vous jusqu'au dernier détail. Elle vous accueille, vous rapporte et se transmet.</p><span>DÉCOUVRIR</span></div></a>
+<a href="/seseh-revenus"><img src="img/d/e-12.jpg" alt="Salon de la villa Élégance"><div class="in"><div class="t">Un patrimoine qui rapporte</div><p>Livrée meublée, louée et entretenue par SORA Management. 10,2 % de rendement net sur un an sur nos villas en gestion, de fin 2025 à fin 2026.</p><span>DÉCOUVRIR</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="band testi">
+<div class="wrap">
+<p class="eyebrow" style="color:#5E534C">Témoignages</p>
+<h2>Ce que disent ceux qui ont investi.</h2>
+<div class="tgrid" id="tgrid"></div>
+<div class="tnav"><button type="button" id="tprev" aria-label="Témoignages précédents">←</button><button type="button" id="tnext" aria-label="Témoignages suivants">→</button></div>
+<div class="reinvest"><b>93 %</b><span>de nos investisseurs<br>réinvestissent<br class="mbr"> avec nous.</span></div>
+</div>
+</section>
+
+<section class="band fsec" id="fondateurs">
+<div class="wrap">
+<p class="eyebrow">Les fondateurs</p>
+<h2>Deux ingénieurs, installés à Bali.</h2>
+<div class="founders">
+<article class="founder"><img src="img/gabriel.jpg" alt="Gabriel Lapierre"><div class="tx"><div class="role">CO-FONDATEUR ET DIRECTEUR GÉNÉRAL</div><div class="n">Gabriel Lapierre</div>
+<p>Ingénieur et investisseur depuis 2019, installé à Bali depuis 2023, j'applique à Bali la même rigueur qu'en France.</p>
+<p>En vivant sur place, j'ai découvert un cadre particulièrement favorable pour investir en tant qu'étranger. J'ai passé des mois à étudier les règles et rencontrer des centaines d'acteurs immobiliers, avant de constituer une équipe projet solide et fiable.</p>
+<p>Je suis de ceux qui lisent les petites lignes et analysent plusieurs scénarios avant de décider. À Bali, j'ai appliqué la même exigence.</p>
+<p>Très vite, notre cercle d'investisseurs a voulu participer. Nous avons lancé un premier projet de 9 villas, aujourd'hui louées. Depuis, 19 autres villas ont été construites. C'est ainsi qu'est née Sora Immobilier, avec la même rigueur à chaque étape.</p>
+<p>Aujourd'hui, je pilote chaque projet de son lancement à sa livraison : construction, suivi de chantier et accompagnement des investisseurs.</p><div class="sig">Gabriel Lapierre</div></div></article>
+<article class="founder rev"><img src="img/nitham.jpg" alt="Nitham Lapierre"><div class="tx"><div class="role">CO-FONDATRICE ET DIRECTRICE DU DÉVELOPPEMENT</div><div class="n">Nitham Lapierre</div>
+<p>Ingénieure de formation, j'ai commencé ma carrière chez Bouygues, dans le BTP. J'y ai appris qu'un bon projet se joue avant même le premier coup de pelle.</p>
+<p>Chez SORA, c'est mon rôle : préparer l'avenir. J'identifie les nouvelles opportunités, j'étudie les terrains et les marchés, et je monte chaque projet en phase avant-projet, jusqu'à ce qu'il soit prêt à être lancé.</p>
+<p>Je gère aussi nos relations avec les partenaires locaux, pour que chaque nouveau projet repose sur des bases aussi solides que les précédents.</p><div class="sig">Nitham Lapierre</div></div></article>
+</div>
+<p class="together">Plus de 100 investisseurs accompagnés. <a href="/equipe" style="font-family:'Hanken Grotesk',sans-serif;font-size:15px;margin-left:12px;color:var(--creme)">Découvrir l'équipe</a></p>
+</div>
+</section>
+
+<section class="band" id="terrain" style="padding-top:24px">
+<div class="wrap">
+<p class="eyebrow">Sur le terrain</p>
+<h2>Gabriel partage son expérience.</h2>
+<div class="media">
+<div class="soon"><div class="th" role="img" aria-label="Logo TF1, émission 50' Inside le 09/01/2027"><img class="tf1" src="img/tf1.jpg" alt=""><span>PROCHAINEMENT</span><b>50' Inside</b><span>09/01/2027</span></div><div class="k">TÉLÉVISION / TF1</div><div class="t">SORA dans 50' Inside</div></div>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=v6SjHj_l9So"><div class="th"><img src="img/yt-lybox.jpg" alt=""><div class="play"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(249,248,244,.92)"/><path d="M10 8l6 4-6 4z" fill="#262626"/></svg></div></div><div class="k">PODCAST / THOMAS CORNU (LYBOX)</div><div class="t">Investir à Bali : mythes, réalités et vrais chiffres</div></a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=74iWwUpNcKE"><div class="th"><img src="img/yt-biarritz-vs-bali.jpg" alt=""><div class="play"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(249,248,244,.92)"/><path d="M10 8l6 4-6 4z" fill="#262626"/></svg></div></div><div class="k">PODCAST / CRAZY HOME PAYS BASQUE</div><div class="t">Biarritz vs Bali : le meilleur et le pire de l'investissement immobilier</div></a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5k5wR73n8Zg"><div class="th"><img src="img/yt-podcast-crazyhome.jpg" alt=""><div class="play"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(249,248,244,.92)"/><path d="M10 8l6 4-6 4z" fill="#262626"/></svg></div></div><div class="k">PODCAST / CRAZY HOME PAYS BASQUE</div><div class="t">Investissement Bali : mythes, réalités et vrais chiffres</div></a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VuB8wuBHfL4"><div class="th"><img src="img/yt-soiree-biarritz.jpg" alt=""><div class="play"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(249,248,244,.92)"/><path d="M10 8l6 4-6 4z" fill="#262626"/></svg></div></div><div class="k">ÉVÈNEMENT / SORA X CRAZY HOME</div><div class="t">Soirée d'investisseurs à Biarritz</div></a>
+</div>
+</div>
+</section>
+
+<section class="band calc" id="simulateur"><div class="wrap">
+<p class="eyebrow">Simulateur de revenus · Seseh Sunset Villas</p><h2>Ce que votre villa pourrait vous rapporter.</h2>
+<p class="lede">Choisissez votre villa.</p>
+<div class="cbox"><div class="cin2">
+<div class="cvs" role="group" aria-label="Choisir une villa"><button type="button" data-p="149000" class="on">Élégance</button><button type="button" data-p="239000">Prestige</button><button type="button" data-p="299000">Signature</button><button type="button" data-p="469000">Exception</button><button type="button" data-p="899000">Green River</button></div>
+<label for="cprice">Votre budget</label><output id="cout">149 000 €</output>
+<input type="range" id="cprice" min="149000" max="899000" step="1000" value="149000" aria-label="Votre budget">
+<div class="cscale"><span>149 000 €</span><span>899 000 €</span></div>
+<div class="cyear"><b id="cyr">25 000 €</b><span>revenus nets estimés par an, soit <em id="cpct">10,5 %</em></span></div>
+<p class="cfloor" id="cfloor">Pendant les 36 premiers mois de location, un minimum de <b>7 % net par an</b> est garanti au contrat, avec la gestion SORA Management*.</p>
+<div class="ctog" role="group" aria-label="Options de calcul"><button type="button" class="tg" id="tgc" aria-pressed="false"><i aria-hidden="true"></i>Inclure les 2 ans de construction</button><button type="button" class="tg" id="tgv" aria-pressed="true"><i aria-hidden="true"></i>Inclure la plus-value à la revente (2 % par an)</button></div>
+</div>
+<table class="ctab"><thead><tr><th>Durée</th><th>Loyers nets cumulés</th><th>Plus-value estimée</th><th>Revenus nets totaux</th><th>ROI global</th></tr></thead><tbody><tr data-n="5"><td>5 ans<small></small></td><td data-l></td><td data-v></td><td data-t></td><td data-g></td></tr><tr data-n="10"><td>10 ans<small></small></td><td data-l></td><td data-v></td><td data-t></td><td data-g></td></tr><tr data-n="15"><td>15 ans<small></small></td><td data-l></td><td data-v></td><td data-t></td><td data-g></td></tr><tr data-n="20"><td>20 ans<small></small></td><td data-l></td><td data-v></td><td data-t></td><td data-g></td></tr></tbody></table></div>
+<p class="fine">*Simulation indicative à partir de nos prévisions par villa (scénario mixte, après gestion et charges, avant fiscalité), loyers constants. Plus-value calculée sur une hypothèse de valorisation de 2 % par an, non garantie. Seul le minimum de 7 % net pendant 36 mois est contractuel. Les performances passées ne préjugent pas des performances futures. Comme tout investissement immobilier, l'acquisition d'une villa comporte des risques, notamment de variation des revenus locatifs, de la valeur du bien et du taux de change.</p>
+</div></section>
+
+<section class="band" style="padding-top:24px">
+<div class="wrap" style="max-width:900px">
+<p class="eyebrow">Questions fréquentes</p>
+<h2>Avant de vous lancer.</h2>
+<details><summary>Faut-il être présent à Bali pour acheter ?</summary><p>Non. Vous suivez votre projet depuis chez vous, avec des photos et des vidéos du chantier chaque semaine. À la remise des clés, nous vous invitons à Bali, vous et la personne de votre choix, avec vos premières nuits dans la villa.</p></details>
+<details><summary>Comment se passe le paiement ?</summary><p>1 000 € pour réserver, remboursables. Puis 50 % à l'acte notarié, environ 4 semaines après, et 5 x 10 % déclenchés par les étapes du chantier. Les fonds passent par le séquestre du notaire. Les derniers 10 % sont versés après le contrôle indépendant de la livraison.</p></details>
+<details><summary>Puis-je séjourner dans ma villa ?</summary><p>Oui, quand vous le souhaitez. Le reste du temps, SORA Management la loue et l'entretient. Vous recevez un rapport de gestion chaque mois et un bilan chaque année.</p></details>
+<details><summary>Comment fonctionnent les revenus et la fiscalité en Indonésie ?</summary><p>Les loyers sont perçus par votre société indonésienne, que vous détenez à 100 %. Côté Indonésie : 10 % sur les loyers à la source, 11 % d'impôt sur les sociétés, une taxe foncière proche de zéro et pas de droits de succession. Pour votre situation personnelle, un(e) avocat(e) français(e) indépendant(e), installé(e) à Bali, vous répond.</p></details>
+<details><summary>Que se passe-t-il si je veux revendre ?</summary><p>Nous vous accompagnons à la revente. Une villa à Pererenan achetée 299 000 € a été revendue 330 000 € après 2 ans.</p></details>
+<details><summary>Qui m'accompagne sur les questions juridiques ?</summary><p>Une avocate française indépendante, basée en France et en Indonésie.</p></details>
+<p style="margin:24px 0 0"><a href="/faq">Toutes les questions</a></p>
+</div>
+</section>
+
+<section class="band final" id="projet">
+<div class="wrap">
+<div style="max-width:560px"><h2>Donnons vie à votre projet.</h2><p class="fsub" style="margin:0;font-size:17px;font-weight:300">Un échange de 20 minutes avec notre équipe.</p></div>
+<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap"><a class="cta" href="/contact">Échangeons sur votre projet</a></div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div><div class="logo" style="color:var(--ink)"><svg viewBox="0 0 705 159" role="img" aria-label="SORA" style="height:22px;width:auto;display:block" fill="currentColor"><path d="M98.292 129.433C98.292 93.182 0 90.394 0 40.2C0 16.038 22.533 0 53.45 0C69.713 0 87.137 4.41602 100.855 14.878V49.726C85.509 29.046 62.976 8.14001 36.251 8.14001C18.359 8.14001 6.98001 17.666 6.98001 29.288C6.98001 63.218 105.272 66.232 105.272 118.989C105.272 143.618 83.899 158.254 49.968 158.254C31.141 158.254 13.96 154.08 0.0169983 143.618V108.77C15.345 129.451 38.121 150.131 67.635 150.131C86.93 150.131 98.309 141.765 98.309 129.451L98.292 129.433Z"/><path d="M164.659 79.239C164.659 30.899 195.333 0 241.578 0C287.823 0 318.497 30.899 318.497 79.239C318.497 127.58 287.823 158.237 241.578 158.237C195.333 158.237 164.659 127.563 164.659 79.239ZM199.282 114.555C218.802 137.556 240.418 149.403 260.388 149.403C271.317 149.403 282.003 145.68 291.062 138.024C316.384 117.119 314.063 80.157 283.857 43.924C264.337 20.922 242.496 8.83301 222.751 8.83301C211.597 8.83301 201.136 12.557 192.077 20.212C166.755 41.36 169.076 78.304 199.282 114.555Z"/><path d="M425.687 157.043H428.324V158.237H376.208V157.043H376.44C382.89 157.043 387.433 152.499 387.433 146.049V12.187C387.433 5.73701 382.89 1.19302 376.44 1.19302H376.208V0H445.768C477.322 0 498.365 21.042 498.365 52.347C498.365 83.653 477.803 104.927 446.979 104.927H434.792L456.298 108.757L486.178 148.205C492.039 155.867 505.492 157.043 511.942 157.043H512.173V158.237H446.48V157.043H449.117C458.436 157.274 461.304 152.268 455.567 144.856L425.456 104.945H410.15V141.524C410.15 150.842 416.369 157.061 425.687 157.061V157.043ZM410.15 102.557H426.649C456.048 102.557 475.647 82.958 475.647 53.559C475.647 22.485 455.567 2.173 425.456 2.173H410.15V102.575V102.557Z"/><path d="M589.71 122.883L583.74 138.421C579.446 149.665 584.703 157.06 596.891 157.06H599.529V158.254H563.195V157.06H563.426C569.877 157.06 576.096 152.997 578.252 146.778L633.243 0H635.88L689.677 146.778C691.833 152.997 698.052 157.06 704.503 157.06H704.735V158.254H646.875V157.06H649.263C661.451 157.06 666.708 149.647 662.645 138.421L657.157 122.883H589.746H589.71ZM623.656 32.039L590.191 120.726H656.177L623.656 32.039Z"/></svg></div><p style="margin:10px 0 0">Jl. Raya Tumbak Bayuh, Pererenan<br>Kec. Mengwi, Badung, Bali 80351<br><a target="_blank" rel="noopener" href="tel:+33756282553" style="white-space:nowrap;color:inherit">07 56 28 25 53</a><br><span style="white-space:nowrap;font-size:.85em;opacity:.75">depuis l'étranger : +33 7 56 28 25 53</span></p></div>
+<div><a href="#projets">Nos projets</a><a href="/methode">Notre méthode</a><a href="/equipe">Notre équipe</a><a href="/ressources">Ressources</a><a href="/temoignages">Ils témoignent</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div>
+<div><a href="/garanties">Garanties</a><a href="/faq">FAQ</a><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité et cookies</a></div>
+<div><a href="https://www.instagram.com/sora.realestate/" target="_blank" rel="noopener">Instagram SORA</a><a href="https://www.instagram.com/gabriel_lapierre_/" target="_blank" rel="noopener">Instagram de Gabriel</a><a href="https://www.linkedin.com/in/gabriel-lapierre/" target="_blank" rel="noopener">LinkedIn de Gabriel</a><a href="https://www.youtube.com/@GABRIEL_LAPIERRE" target="_blank" rel="noopener">YouTube de Gabriel</a></div>
+</div>
+</footer>
+
+<a target="_blank" rel="noopener" class="wa" href="https://wa.me/33756282553?text=Bonjour%2C%20je%20viens%20de%20d%C3%A9couvrir%20vos%20villas%20%C3%A0%20Bali.%20J%27aimerais%20%C3%A9changer%20avec%20vous%20sur%20mon%20projet." aria-label="Écrire sur WhatsApp au +33 7 56 28 25 53"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2L9 9.5z"/></svg></a>
+
+
+
+
+<script>
+{
+const T=[["rachel","Rachel M.","C'était pour moi un investissement locatif. Maintenant, j'ai envie d'y rester."],["jessica","Jessica P.B.","C'est ta transparence qui a fait que je préfère investir à 12 000 km que à côté de chez moi."],["clementine","Clémentine M.","Il y a 3 ans, je n'aurais jamais pensé pouvoir faire ça."],["samuel","Samuel D.","C'est simple, on signe le contrat, on verse l'argent, et on récupère son argent."],["youness","Youness S.","Soit on réfléchit à l'opportunité, soit on la saisit."],["karlhenry","Karl-Henry M.","Je suis en train de réfléchir pour investir à nouveau."],["jerome","Jérôme C.","Il a été très clair sur les sujets fiscaux, juridiques, économiques."],["gregory","Grégory S.","Si on ne se sert pas de l'expérience d'experts, on passe à côté d'opportunités."],["daniel","Daniel G.","Ici, on n'est pas dans un projet immo, on est dans un projet de confiance."],["hicham","Hicham A.","Faire de l'investissement immo sans être accompagné, c'est une erreur."],["alexandra","Alexandra G.","Même ceux qui ne sont pas intéressés se sont dit…"],["sebastien","Sébastien R.","Il y a de réelles opportunités de business pour les personnes ici."]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+{const F=["rachel", "karlhenry", "jessica", "jerome", "clementine", "gregory", "daniel"];const a=F.map(f=>T.find(t=>t[0]===f)).filter(Boolean),r=T.filter(t=>!F.includes(t[0]));for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}T.splice(0,T.length,...a,...r)}
+document.getElementById('tgrid').innerHTML=T.map(([f,n,q])=>`<button type="button" class="tcard" data-v="${f==='rachel'?'media/rachel.mp4':'media/t/'+f+'.mp4'}" aria-label="Voir le témoignage de ${esc(n)}"><img src="img/t-${f}.jpg" alt="" loading="lazy"><span class="play"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#262626"/></svg></span><span class="who"><b>${esc(n)}</b><small>« ${esc(q)} »</small></span></button>`).join('');
+const g=document.getElementById('tgrid');const step=()=>g.firstElementChild.getBoundingClientRect().width+16;document.getElementById('tprev').onclick=()=>g.scrollBy({left:-step()*2,behavior:'smooth'});document.getElementById('tnext').onclick=()=>g.scrollBy({left:step()*2,behavior:'smooth'});
+const h=document.getElementById('top');
+const onScroll=()=>h.classList.toggle('solid',window.scrollY>window.innerHeight*0.7);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+<div class="tmod" id="tmod" role="dialog" aria-modal="true" aria-label="Témoignage vidéo"><button type="button" aria-label="Fermer">×</button><video controls playsinline></video></div><script>(function(){const m=document.getElementById('tmod'),v=m.querySelector('video');function o(s){v.src=s;m.classList.add('open');v.play().catch(()=>{})}function c(){v.pause();v.removeAttribute('src');v.load();m.classList.remove('open')}document.getElementById('tgrid').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)o(b.dataset.v)});m.querySelector('button').onclick=c;m.onclick=e=>{if(e.target===m)c()};addEventListener('keydown',e=>{if(e.key==='Escape')c()})})();</script><script>(function(){const r=document.getElementById('cprice');if(!r)return;const P=[[149000,15576/149000],[239000,25866/239000],[299000,30334/299000],[469000,47515/469000],[899000,61112/899000]];
+function rate(x){if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++){if(x<=P[i][0]){const[a,ra]=P[i-1],[b,rb]=P[i];return ra+(rb-ra)*(x-a)/(b-a)}}return P[P.length-1][1]}
+const SP=new RegExp('['+String.fromCharCode(8239,160)+']','g');const f=n=>Math.round(n).toLocaleString('fr-FR').replace(SP,' ')+' €',pc=n=>(Math.round(n*10)/10).toLocaleString('fr-FR')+' %';
+const tc=document.getElementById('tgc'),tv=document.getElementById('tgv');[tc,tv].forEach(b=>b&&b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');u()}));
+function u(){const x=+r.value,t=rate(x),y=x*t,C=tc&&tc.getAttribute('aria-pressed')==='true',V=!tv||tv.getAttribute('aria-pressed')==='true';document.getElementById('cout').textContent=f(x);document.getElementById('cyr').textContent=f(y);document.getElementById('cpct').textContent=pc(t*100);
+document.querySelectorAll('.ctab tbody tr').forEach(tr=>{const n=+tr.dataset.n,rent=y*Math.max(0,C?n-2:n),pv=V?x*(Math.pow(1.02,n)-1):0,tot=rent+pv;tr.querySelector('[data-l]').textContent=f(rent);tr.querySelector('[data-v]').textContent=V?f(pv):'·';tr.querySelector('[data-t]').textContent=f(tot);tr.querySelector('[data-g]').textContent=pc(tot/x*100);const s=tr.querySelector('small');if(s)s.textContent=C?(n-2)+' ans de location':''});
+const cf=document.getElementById('cfloor');if(cf)cf.hidden=x>469000;
+r.style.background='linear-gradient(90deg,var(--ink) '+((x-149000)/7500)+'%,var(--lin) 0)';document.querySelectorAll('.cvs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===x))}document.querySelectorAll('.cvs button').forEach(b=>b.addEventListener('click',()=>{r.value=b.dataset.p;u()}));r.addEventListener('input',u);u()})();</script><script>(function(){
+/* SORA : provenance des visiteurs. Garde la 1re et la dernière source, la page d'entrée et le parcours,
+   puis les joint en champs cachés à chaque formulaire envoyé. Aucune donnée ne quitte le navigateur
+   tant que le formulaire n'est pas envoyé. */
+var K='sora_trk',W=window,D=document,now=new Date().toISOString();
+function get(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function put(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+if(W.SORA_CONSENT===false)return;
+var q=new URLSearchParams(location.search),P=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','fbclid','msclkid','li_fat_id','ttclid'];
+var hit={},has=false;P.forEach(function(p){var v=q.get(p);if(v){hit[p]=v.slice(0,200);has=true}});
+var ref='';try{var r=D.referrer?new URL(D.referrer):null;if(r&&r.hostname!==location.hostname)ref=r.hostname+r.pathname}catch(e){}
+function chan(h,rf){
+  if(h.gclid||h.gbraid||h.wbraid)return{src:h.utm_source||'google',med:h.utm_medium||'cpc'};
+  if(h.fbclid&&!h.utm_source)return{src:/instagram/.test(rf)?'instagram':'facebook',med:'social'};
+  if(h.utm_source)return{src:h.utm_source,med:h.utm_medium||'(non précisé)'};
+  if(!rf)return{src:'(direct)',med:'(aucun)'};
+  var d=rf.split('/')[0];
+  if(/google\.|bing\.|duckduckgo|qwant|ecosia|yahoo\.|yandex|baidu/.test(d))return{src:d.replace(/^www\./,'').split('.')[0],med:'organic'};
+  if(/chatgpt|openai|perplexity|claude\.ai|gemini|copilot|mistral/.test(d))return{src:d.replace(/^www\./,''),med:'ia'};
+  if(/facebook|instagram|linkedin|lnkd|t\.co|twitter|x\.com|youtube|tiktok|whatsapp|wa\.me|pinterest/.test(d))return{src:d.replace(/^(www|l|m|lm)\./,''),med:'social'};
+  return{src:d.replace(/^www\./,''),med:'referral'};
+}
+var s=get(),page=location.pathname.split('/').pop()||'index.html';
+var touch=null;
+if(has||ref){var c=chan(hit,ref);touch={source:c.src,medium:c.med,campaign:hit.utm_campaign||'',term:hit.utm_term||'',content:hit.utm_content||'',gclid:hit.gclid||hit.gbraid||hit.wbraid||'',fbclid:hit.fbclid||'',msclkid:hit.msclkid||'',referrer:ref,landing:page+(location.search?location.search.slice(0,300):''),date:now}}
+if(!s.first){s.first=touch||{source:'(direct)',medium:'(aucun)',campaign:'',term:'',content:'',gclid:'',fbclid:'',msclkid:'',referrer:'',landing:page,date:now};s.visits=0;s.pages=0;s.path=[]}
+if(touch)s.last=touch;if(!s.last)s.last=s.first;
+var lastSeen=s.seen?Date.parse(s.seen):0;if(!lastSeen||Date.now()-lastSeen>30*60*1000)s.visits=(s.visits||0)+1;
+s.seen=now;s.pages=(s.pages||0)+1;s.path=(s.path||[]).concat(page).slice(-20);
+if(hit.fbclid)s.fbc='fb.1.'+Date.now()+'.'+hit.fbclid;
+put(s);
+function ck(n){var m=D.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
+function icp(s){var pg=function(x){x=(x||'').replace(/\.html$/,'');return x==='seseh-maison'?'ICP A':x==='seseh-revenus'?'ICP B':''};
+  var cur=pg(location.pathname.split('/').pop());if(cur)return cur;var p=s.path||[];for(var i=p.length-1;i>=0;i--){var v=pg(p[i]);if(v)return v}return ''}
+function fields(){var s=get(),f=s.first||{},l=s.last||{};
+  return{profil_icp:icp(s),
+    source_premiere:f.source||'',support_premiere:f.medium||'',campagne_premiere:f.campaign||'',mot_cle_premiere:f.term||'',annonce_premiere:f.content||'',referent_premiere:f.referrer||'',page_entree_premiere:f.landing||'',date_premiere_visite:f.date||'',
+    source_derniere:l.source||'',support_derniere:l.medium||'',campagne_derniere:l.campaign||'',mot_cle_derniere:l.term||'',annonce_derniere:l.content||'',referent_derniere:l.referrer||'',page_entree_derniere:l.landing||'',
+    gclid:l.gclid||f.gclid||'',fbclid:l.fbclid||f.fbclid||'',msclkid:l.msclkid||f.msclkid||'',fbc:s.fbc||ck('_fbc'),fbp:ck('_fbp'),ga_client_id:(ck('_ga').split('.').slice(-2).join('.'))||'',
+    nb_visites:String(s.visits||1),nb_pages_vues:String(s.pages||1),parcours:(s.path||[]).join(' > '),page_formulaire:location.pathname.split('/').pop()||'index.html',
+    appareil:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'ordinateur',langue:navigator.language||'',fuseau:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'',date_envoi:new Date().toISOString()
+  }}
+function fill(form){var o=fields();Object.keys(o).forEach(function(k){var i=form.querySelector('input[type=hidden][name="'+k+'"]');if(!i){i=D.createElement('input');i.type='hidden';i.name=k;form.appendChild(i)}i.value=o[k]})}
+W.SORA_TRACK={fields:fields,fill:fill};
+function dl(e,x){W.dataLayer=W.dataLayer||[];var o={event:e};for(var k in x)o[k]=x[k];W.dataLayer.push(o)}
+D.addEventListener('submit',function(e){var f=e.target;if(!f||f.id==='login'||f.classList.contains('login'))return;fill(f);var t=f.id==='cform'?'contact':'document';dl('sora_lead',{form_type:t,document:(f.document&&f.document.value)||'',page:location.pathname.split('/').pop()})},true);
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+  if(/wa\.me|whatsapp/.test(h))dl('sora_whatsapp_click',{page:page});else if(/^tel:/.test(h))dl('sora_tel_click',{page:page});else if(/^mailto:/.test(h))dl('sora_email_click',{page:page})},true);
+})();
+</script>
+<style id="mobg">@media(max-width:600px){h1{font-size:32px!important;line-height:1.08!important}h2{font-size:28px!important;line-height:1.12!important}.sgx h2{font-size:24px!important}h3.sub,h3.sub2,.bcard h3,.dbox h3,.dok h3,.fqg h3,.gliv h3,.gtx h3,figcaption h3{font-size:23px!important;line-height:1.15!important}p.chapo{font-size:18px!important}p.tq{font-size:19px!important}p.together{font-size:22px!important}p.eyebrow{text-align:left;hyphens:none;-webkit-hyphens:none}.ptrail .pt-m{font-size:9px;letter-spacing:.06em;white-space:normal}.pt-t,.pt-t b{text-align:left}.kvs .kv b{font-size:15px;white-space:nowrap}.gseal b{font-size:26px!important}.final .wrap p{white-space:nowrap;font-size:14.5px!important}.reinvest b{white-space:nowrap;font-size:50px}.reinvest span{font-size:20px}.founder img{width:180px!important;height:auto!important;min-height:0!important;aspect-ratio:4/5;object-position:50% 18%;margin:26px auto 0;border-radius:12px}.strip{flex-direction:column;align-items:center;gap:10px}.mleg{flex-direction:column;align-items:flex-start}p.together{hyphens:none;-webkit-hyphens:none}#fqsearch{font-size:14px}.facts{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}.facts b{font-size:16px!important}.facts span{font-size:8.5px!important;letter-spacing:.06em!important;line-height:1.35}h1{text-wrap:balance}.founder img{width:170px!important;aspect-ratio:2/3!important;object-position:50% 6%!important}.ctc{display:flex!important;flex-direction:column}.ctc .cside{display:contents}.ctc .cside .wa-t{order:-1}.rnum b{white-space:nowrap;font-size:24px!important}}@media(max-width:980px){header .hcli{display:inline-flex!important;margin-left:auto;margin-right:4px;font-size:13px!important;gap:6px!important;padding:7px 12px;border:1px solid currentColor;border-radius:999px}header .hcli svg{width:15px;height:15px}header .burger{margin-left:0!important}}</style>
+</body>
+</html>
