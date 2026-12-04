@@ -65,14 +65,38 @@ function computeTags(formType: string, document: string, villa: string, langueSi
   return tags
 }
 
+// Tags ActiveCampaign. Chaque langue a ses propres tags déclencheurs, donc ses
+// propres automatisations : FR = DOSSIER-SESEH, DOSSIER-SERANGAN, FICHE-VILLA ;
+// EN = les mêmes avec -EN. ENGLISH / FRANÇAIS et villa-… servent au suivi.
 function acTags(tags: string[]): string[] {
-  // ENGLISH / FRANÇAIS suivent aussi dans ActiveCampaign (mails dans la bonne langue)
+  const en = tags.includes("ENGLISH")
+  const sfx = en ? "-EN" : ""
   const out: string[] = []
-  if (tags.includes("site-dossier-seseh")) out.push("DOSSIER-SESEH")
-  if (tags.includes("site-dossier-serangan")) out.push("DOSSIER-SERANGAN")
+  if (tags.includes("site-dossier-seseh")) out.push(`DOSSIER-SESEH${sfx}`)
+  if (tags.includes("site-dossier-serangan")) out.push(`DOSSIER-SERANGAN${sfx}`)
+  if (tags.includes("site-fiche-villa")) out.push(`FICHE-VILLA${sfx}`)
   for (const t of tags) if (t.startsWith("villa-")) out.push(t)
-  for (const t of ["ENGLISH", "FRANÇAIS"]) if (tags.includes(t)) out.push(t)
-  return out
+  out.push(en ? "ENGLISH" : "FRANÇAIS")
+  // Les tags de suivi d'abord, le tag déclencheur en dernier (le mail part à ce moment-là).
+  return out.reverse()
+}
+
+// Fiches villas sur Drive (lien partagé), par langue. Validé le 04/12/2026.
+const FICHES: Record<string, { fr: string; en: string; nomEn: string }> = {
+  elegance: { fr: "1oOA0qxjx7s-V8QIL7eQI0QnGX1w6rC_3", en: "19n3xXLp8bLQcojtKAw4SHjKodTpwRDaY", nomEn: "Elegance" },
+  prestige: { fr: "1hLGfsR7OA6Z92joB23SA-6EjuCtGVKL_", en: "19IWWjvQ5NuWJ8wVqSqJV4XXi5DlDTNUR", nomEn: "Prestige" },
+  signature: { fr: "1C4pl0FcfIv3Nw3_ZOSVOuQqe8WbOtv6v", en: "1R8o1mu4OmVygW73GKP4-wf9gt-KN2nZr", nomEn: "Signature" },
+  exception: { fr: "1wd2HNjqLhAFEm7OH6YYyQiCOxWs8lG_3", en: "1tTWflB3oeQ-qAH2xU4aB2RQQEFjTEfn5", nomEn: "Exception" },
+  "green-river": { fr: "1qLbtnM8yka6MrWHUAK-yrOHLN0katUjn", en: "1db4CJR_5zIjROYeJQvwMAPX4XZOeHvgQ", nomEn: "Green River" },
+}
+// Champs personnalisés AC : %VILLA_DEMANDEE% et %LIEN_FICHE_VILLA% dans les mails.
+const AC_FIELD_VILLA = "14"
+const AC_FIELD_LIEN = "15"
+
+function ficheVilla(villa: string, en: boolean): { nom: string; lien: string } | null {
+  const f = FICHES[slugVilla(villa)]
+  if (!f) return null
+  return { nom: en ? f.nomEn : villa, lien: `https://drive.google.com/file/d/${en ? f.en : f.fr}/view` }
 }
 
 async function postWithTimeout(url: string, init: RequestInit): Promise<Response> {
@@ -85,15 +109,32 @@ async function postWithTimeout(url: string, init: RequestInit): Promise<Response
   }
 }
 
-async function syncActiveCampaign(email: string, firstName: string, lastName: string, phone: string, tags: string[]) {
+async function syncActiveCampaign(
+  email: string,
+  firstName: string,
+  lastName: string,
+  phone: string,
+  tags: string[],
+  villa: string,
+) {
   const acUrl = process.env.AC_API_URL
   const acKey = process.env.AC_API_KEY
   if (process.env.AC_SITE_SYNC !== "on" || !acUrl || !acKey || !tags.length) return "off"
   const headers = { "Api-Token": acKey, "Content-Type": "application/json" }
+  const fiche = villa ? ficheVilla(villa, tags.includes("ENGLISH")) : null
   const res = await postWithTimeout(`${acUrl}/api/3/contact/sync`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ contact: { email, firstName, lastName, phone } }),
+    body: JSON.stringify({
+      contact: {
+        email,
+        firstName,
+        lastName,
+        phone,
+        // Villa et lien remplis AVANT le tag, pour que le mail les affiche.
+        ...(fiche ? { fieldValues: [{ field: AC_FIELD_VILLA, value: fiche.nom }, { field: AC_FIELD_LIEN, value: fiche.lien }] } : {}),
+      },
+    }),
   })
   if (!res.ok) return "error"
   const contactId = (await res.json())?.contact?.id
@@ -324,7 +365,7 @@ export async function POST(req: NextRequest) {
 
   let ac = "off"
   try {
-    ac = await syncActiveCampaign(email, firstName, lastName, phone, acTags(tags))
+    ac = await syncActiveCampaign(email, firstName, lastName, phone, acTags(tags), villa)
   } catch (err) {
     console.error("[site-lead] Échec ActiveCampaign", err)
     ac = "error"
