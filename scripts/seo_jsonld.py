@@ -32,7 +32,7 @@ def org(lang):
         "email": "contact@sora-immobilier.com",
         "telephone": "+33756282553",
         "description": ("Promoteur-ingénieur à Bali : SORA conçoit, construit, gère et revend des villas avec piscine privée, "
-                        "clés en main, pour des investisseurs francophones. 28 villas livrées et en gestion.") if fr else
+                        "clés en main, pour des investisseurs internationaux. 28 villas livrées et en gestion.") if fr else
                        ("Engineer-led property developer in Bali: SORA designs, builds, manages and resells turnkey private-pool villas "
                         "for international investors. 28 villas delivered and under management."),
         "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Tumbak Bayuh, Pererenan", "addressLocality": "Mengwi",
