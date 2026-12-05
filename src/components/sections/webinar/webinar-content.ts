@@ -32,6 +32,6 @@ export const CALENDLY_URL =
   "https://calendly.com/contact-sora-immobilier/rdv-avec-gabriel-investir-a-bali?utm_source=replay-webinaire&hide_gdpr_banner=1"
 
 export const WHATSAPP_URL =
-  "https://wa.me/33623676723?text=J%27ai%20vu%20le%20replay%20du%20webinaire%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20projet%20Seseh%20Sunset%20Villas."
+  "https://wa.me/33756282553?text=J%27ai%20vu%20le%20replay%20du%20webinaire%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20projet%20Seseh%20Sunset%20Villas."
 
 export const DOSSIER_URL = "/realisations/seseh#dossier"
