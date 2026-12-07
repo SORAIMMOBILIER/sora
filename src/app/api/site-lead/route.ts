@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { isRateLimited } from "@/lib/rate-limit"
 import { normalizePhone } from "@/lib/phone"
+import { getClientIp, isHoneypotFilled, isValidEmail, logBlocked, spamReason } from "@/lib/form-guard"
 
 // Formulaires du nouveau site (04/12/2026) : fenêtre « Recevoir le document »
 // et page Contact. Les pages statiques de /public envoient ici leurs données
@@ -28,12 +29,6 @@ type Body = Record<string, unknown>
 function str(v: unknown, max = 500): string {
   if (typeof v !== "string") return ""
   return v.trim().slice(0, max)
-}
-
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for")
-  if (forwarded) return forwarded.split(",")[0].trim()
-  return req.headers.get("x-real-ip") || "unknown"
 }
 
 function slugVilla(nom: string): string {
@@ -281,7 +276,10 @@ export async function POST(req: NextRequest) {
   if (!body) return NextResponse.json({ ok: false, error: "Requête invalide." }, { status: 400 })
 
   // Champ anti-robots invisible : un humain ne le remplit jamais.
-  if (str(body.site_web)) return NextResponse.json({ ok: true })
+  if (isHoneypotFilled(body)) {
+    logBlocked("site-lead", "champ-piege", ip, str(body.email, 160))
+    return NextResponse.json({ ok: true })
+  }
 
   const firstName = str(body.prenom, 80)
   const lastName = str(body.nom, 80)
@@ -293,6 +291,14 @@ export async function POST(req: NextRequest) {
 
   if (!firstName || !email || !phone) {
     return NextResponse.json({ ok: false, error: "Champs requis manquants." }, { status: 400 })
+  }
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ ok: false, error: "Adresse e-mail invalide." }, { status: 400 })
+  }
+  const spam = spamReason({ firstName, lastName, message: str(body.message, 3000) })
+  if (spam) {
+    logBlocked("site-lead", spam, ip, email)
+    return NextResponse.json({ ok: true })
   }
 
   const langueSite = str(body.langue_site, 5) === "en" ? "en" : "fr"

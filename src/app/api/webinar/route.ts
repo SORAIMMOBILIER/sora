@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
+import { isRateLimited } from "@/lib/rate-limit"
+import { getClientIp, isHoneypotFilled, isValidEmail, logBlocked, spamReason } from "@/lib/form-guard"
 import { webinarDateISO } from "../../../../lib/webinar"
 
 const FS_DOMAIN = "sora-team.myfreshworks.com"
@@ -16,11 +18,31 @@ const AC_TAG_ID_WEBI_MARDI = "68" // "Webi du mardi - SSV"
 const AC_FIELD_ID_DATE_WEBI = "13"
 
 export async function POST(req: NextRequest) {
-  const body = await req.json()
+  // Anciens formulaires (Freshsales) : protection anti-robots ajoutée le 07/12/2026 (tâche 42).
+  const ip = getClientIp(req)
+  if (isRateLimited(ip)) {
+    return NextResponse.json({ error: "Trop de tentatives, réessayez plus tard." }, { status: 429 })
+  }
+  const body = await req.json().catch(() => null)
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Requête invalide" }, { status: 400 })
+  }
+  if (isHoneypotFilled(body)) {
+    logBlocked("webinar", "champ-piege", ip, typeof body.email === "string" ? body.email : "")
+    return NextResponse.json({ ok: true })
+  }
   const { firstName, lastName, email, phone } = body
 
   if (!email || !firstName) {
     return NextResponse.json({ error: "Champs requis manquants" }, { status: 400 })
+  }
+  if (typeof email !== "string" || !isValidEmail(email.trim())) {
+    return NextResponse.json({ error: "Adresse e-mail invalide" }, { status: 400 })
+  }
+  const spam = spamReason({ firstName: String(firstName), lastName: typeof lastName === "string" ? lastName : "" })
+  if (spam) {
+    logBlocked("webinar", spam, ip, email)
+    return NextResponse.json({ ok: true })
   }
 
   const dateWebi = webinarDateISO()
