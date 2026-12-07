@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getLocale } from "next-intl/server"
+import SoraPath from "@/components/layout/sora-path"
 import TasvanPage from "./tasvan-page"
 import frContent from "../../../content/maison-seseh-bali/fr"
 import enContent from "../../../content/maison-seseh-bali/en"
@@ -45,5 +46,10 @@ export default async function MaisonSesehBaliPage() {
 
   // Branche design-tasvan : même composant pour les deux langues, le
   // choix FR/EN se fait à l'intérieur (voir tasvan-page.tsx).
-  return <TasvanPage />
+  return (
+    <>
+      <SoraPath page="maison-seseh-bali" />
+      <TasvanPage />
+    </>
+  )
 }
