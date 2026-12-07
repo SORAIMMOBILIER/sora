@@ -181,6 +181,21 @@ h2.qrh{white-space:nowrap}
 
 
 <!-- seo-jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["RealEstateAgent","Organization"],"@id":"https://www.sora-immobilier.com/#organisation","name":"SORA Immobilier","alternateName":["SORA","SORA Real Estate"],"url":"https://www.sora-immobilier.com/","logo":"https://www.sora-immobilier.com/favicon.ico","image":"https://www.sora-immobilier.com/og-image.jpg","email":"contact@sora-immobilier.com","telephone":"+33756282553","description":"Engineer-led property developer in Bali: SORA designs, builds, manages and resells turnkey private-pool villas for international investors. 28 villas delivered and under management.","address":{"@type":"PostalAddress","streetAddress":"Jl. Raya Tumbak Bayuh, Pererenan","addressLocality":"Mengwi","addressRegion":"Bali","postalCode":"80351","addressCountry":"ID"},"areaServed":["Bali","Lombok","FR","BE","CH","LU","CA"],"knowsLanguage":["fr","en"],"founder":[{"@type":"Person","name":"Gabriel Lapierre","jobTitle":"CEO","sameAs":["https://www.linkedin.com/in/gabriel-lapierre/","https://www.instagram.com/gabriel_lapierre_/","https://www.youtube.com/@GABRIEL_LAPIERRE"]},{"@type":"Person","name":"Nitham Lapierre","jobTitle":"Head of development"}],"sameAs":["https://www.instagram.com/sora.realestate/"]},{"@type":"WebSite","@id":"https://www.sora-immobilier.com/#site","url":"https://www.sora-immobilier.com/","name":"SORA Immobilier","inLanguage":["fr","en"],"publisher":{"@id":"https://www.sora-immobilier.com/#organisation"}},{"@type":"WebPage","@id":"https://www.sora-immobilier.com/en#page","url":"https://www.sora-immobilier.com/en","name":"SORA Real Estate, home","description":"Your villa in Bali, designed around you, earning for you even when you are away. SORA selects the land, designs and manages your villa, from the first rental to the resale.","inLanguage":"en","isPartOf":{"@id":"https://www.sora-immobilier.com/#site"},"about":{"@id":"https://www.sora-immobilier.com/#organisation"}}]}</script><!-- /seo-jsonld -->
+<!-- sora-tracking --><script>
+(function(){
+var H=["www.sora-immobilier.com","sora-immobilier.com"];
+if(H.indexOf(location.hostname)<0)return;
+window.dataLayer=window.dataLayer||[];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5MZPP8B5');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','949873927292995');fbq('track','PageView');
+var of=window.fetch;if(!of)return;
+window.fetch=function(u,o){var p=of.apply(this,arguments);try{var url=String(u&&u.url||u),m=(o&&o.method||'GET').toUpperCase();
+if(m==='POST'&&(url.indexOf('/api/site-lead')>-1||(window.SORA_DOC_ENDPOINT&&url.indexOf(window.SORA_DOC_ENDPOINT)>-1))){
+var t='';try{t=JSON.parse(o.body).form_type||''}catch(e){}
+p.then(function(r){if(r&&r.ok){fbq('track','Lead',{content_name:t||'site',content_category:location.pathname});window.dataLayer.push({event:'generate_lead',form_type:t||'site',page_path:location.pathname});}}).catch(function(){});}}catch(e){}return p};
+})();
+</script><!-- /sora-tracking -->
 </head>
 <body>
 
