@@ -458,7 +458,7 @@ s.seen=now;s.pages=(s.pages||0)+1;s.path=(s.path||[]).concat(page).slice(-20);
 if(hit.fbclid)s.fbc='fb.1.'+Date.now()+'.'+hit.fbclid;
 put(s);
 function ck(n){var m=D.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
-function icp(s){var pg=function(x){x=(x||'').replace(/\.html$/,'');return (x==='seseh-maison'||x==='seseh-home')?'ICP A':(x==='seseh-revenus'||x==='seseh-income')?'ICP B':''};
+function icp(s){var pg=function(x){x=(x||'').replace(/\.html$/,'');return (x==='maison-seseh-bali'||x==='seseh-maison'||x==='seseh-home')?'ICP A':(x==='villa-seseh-bali'||x==='seseh-revenus'||x==='seseh-income')?'ICP B':''};
   var cur=pg(location.pathname.split('/').pop());if(cur)return cur;var p=s.path||[],a=0,b=0,last='';for(var i=p.length-1;i>=0;i--){var v=pg(p[i]);if(v==='ICP A')a=1;if(v==='ICP B')b=1;if(v&&!last)last=v}
   /* Règle ICP (Steven, 07/12/2026) : formulaire envoyé depuis une page non identifiée par un lead qui a vu les deux pages A et B → on laisse vide. */
   return (a&&b)?'':last}
