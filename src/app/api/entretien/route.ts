@@ -1,16 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
 import { isRateLimited } from "@/lib/rate-limit"
 import { normalizePhone } from "@/lib/phone"
+import { getClientIp, isHoneypotFilled, isValidEmail, logBlocked, spamReason } from "@/lib/form-guard"
 
 const WEBHOOK_TIMEOUT_MS = 2000
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const
-
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for")
-  if (forwarded) return forwarded.split(",")[0].trim()
-  return req.headers.get("x-real-ip") || "unknown"
-}
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req)
@@ -42,12 +37,21 @@ export async function POST(req: NextRequest) {
   // Honeypot : champ invisible, jamais rempli par un humain. S'il est
   // rempli, on répond "ok" sans rien envoyer — ne pas donner d'indice au
   // bot que sa soumission a été repérée.
-  if (honeypot) {
+  if (honeypot || isHoneypotFilled(body as Record<string, unknown>)) {
+    logBlocked("entretien", "champ-piege", ip, email)
     return NextResponse.json({ ok: true })
   }
 
   if (!firstName || !lastName || !email || !phone || !callTime || !page) {
     return NextResponse.json({ ok: false, error: "Champs requis manquants." }, { status: 400 })
+  }
+  if (!isValidEmail(email.trim())) {
+    return NextResponse.json({ ok: false, error: "Adresse e-mail invalide." }, { status: 400 })
+  }
+  const spam = spamReason({ firstName, lastName })
+  if (spam) {
+    logBlocked("entretien", spam, ip, email)
+    return NextResponse.json({ ok: true })
   }
 
   const normalizedPhone = normalizePhone(phone)
