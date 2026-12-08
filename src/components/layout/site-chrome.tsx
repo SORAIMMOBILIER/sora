@@ -33,7 +33,6 @@ export function SiteChrome({ realisations }: { realisations: NavRealisation[] })
     isStudio ||
     pathname === "/villas-ssv" ||
     pathname === "/merci" ||
-    pathname === "/SSV/allez-plus-loin" ||
     isCampaignPathname(pathname)
   )
     return null

@@ -53,8 +53,11 @@ const nextConfig: NextConfig = {
       // --- Anciennes redirections conservées ---
       { source: "/vsl", destination: "/seseh", permanent: true },
       { source: "/webinaire", destination: "/", permanent: true },
-      { source: "/replay", destination: "/SSV/allez-plus-loin", permanent: true },
-      { source: "/SSV/allez-plus-loins", destination: "/SSV/allez-plus-loin", permanent: true },
+      // Anciennes pages webinaire (Typeform + Calendly) supprimées le 08/12/2026 sur décision de Steven : leurs adresses renvoient vers l'accueil.
+      { source: "/replay", destination: "/", permanent: true },
+      { source: "/SSV/allez-plus-loin", destination: "/", permanent: true },
+      { source: "/SSV/allez-plus-loins", destination: "/", permanent: true },
+      { source: "/aller-plus-loin", destination: "/", permanent: true },
       { source: "/lgen-contact", destination: "https://wa.me/33623676723?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20un%20projet%20d%27investissement%20%C3%A0%20Bali%2C%20j%27aimerais%20en%20savoir%20plus%20sur%20ce%20que%20vous%20avez%20%C3%A0%20proposer", permanent: true },
       // --- Nouveau site (04/12/2026) : anciennes adresses vers les nouvelles pages ---
       { source: "/fondateurs", destination: "/equipe", permanent: true },
