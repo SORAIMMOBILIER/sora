@@ -6,6 +6,7 @@
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void
+    dataLayer?: Record<string, unknown>[]
   }
 }
 
@@ -25,4 +26,9 @@ export function trackCtaClick(section: string, page: string = "maison-seseh-bali
 export function trackLead(contentName: "LP-A" | "LP-B", contentCategory: string | null) {
   if (typeof window === "undefined") return
   window.fbq?.("track", "Lead", { content_name: contentName, content_category: contentCategory })
+  // Même signal que les pages statiques (« generate_lead » dans le dataLayer de GTM),
+  // pour que Google Analytics et Google Ads comptent aussi les leads des pages A et B
+  // (demande de Steven, 08/12/2026).
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({ event: "generate_lead", form_type: contentName, page_path: window.location.pathname })
 }
