@@ -37,6 +37,17 @@ const nextConfig: NextConfig = {
         source: "/en/home-seseh-bali",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // Page cachée « immersion privée à Bali » (voyage investisseurs février 2027) :
+      // envoyée seulement aux invités choisis, jamais liée depuis le site,
+      // hors sitemap, noindex (balise meta + en-tête). Accord de Gab (08/12/2026).
+      {
+        source: "/immersion-bali",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
+        source: "/immersion-bali/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       // Landing page Meta "villa-seseh-bali" (page B) : même traitement.
       {
         source: "/villa-seseh-bali",
@@ -137,6 +148,7 @@ const nextConfig: NextConfig = {
         { source: "/seseh-revenus", destination: "/seseh-revenus.html" },
         { source: "/seseh", destination: "/seseh.html" },
         { source: "/temoignages", destination: "/temoignages.html" },
+        { source: "/immersion-bali", destination: "/immersion-bali/index.html" },
         { source: "/en", destination: "/en/index.html" },
         { source: "/en/blog", destination: "/en/blog.html" },
         { source: "/en/calculator", destination: "/en/calculator.html" },
