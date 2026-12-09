@@ -15,7 +15,7 @@ export function organizationJsonLd() {
     "legalName": "PT FIVE BLOOM INTERNATIONAL",
     "url": SITE_URL,
     "logo": `${SITE_URL}/sora-logo.svg`,
-    "image": `${SITE_URL}/og-image.jpg`,
+    "image": `${SITE_URL}/og-sora.jpg`,
     "email": "contact@sora-immobilier.com",
     "telephone": "+33633517746",
     "address": {
