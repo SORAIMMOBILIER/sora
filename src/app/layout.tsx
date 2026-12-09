@@ -39,7 +39,7 @@ const hanken = Hanken_Grotesk({
 })
 
 const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.sora-immobilier.com")
-const ogImageUrl = new URL("/og-image.jpg", siteUrl)
+const ogImageUrl = new URL("/og-sora.jpg", siteUrl)
 const faviconUrl = new URL("/favicon.ico", siteUrl)
 
 // Filet de sécurité : la langue dépend d'un en-tête relu à chaque requête
@@ -98,7 +98,7 @@ export async function generateMetadata(): Promise<Metadata> {
         {
           url: ogImageUrl,
           width: 1200,
-          height: 675,
+          height: 630,
           alt: m.ogAlt,
         },
       ],

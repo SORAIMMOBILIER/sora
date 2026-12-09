@@ -28,7 +28,7 @@ def org(lang):
         "alternateName": ["SORA", "SORA Real Estate"],
         "url": SITE + "/",
         "logo": SITE + "/favicon.ico",
-        "image": SITE + "/og-image.jpg",
+        "image": SITE + "/og-sora.jpg",
         "email": "contact@sora-immobilier.com",
         "telephone": "+33756282553",
         "description": ("Promoteur-ingénieur à Bali : SORA conçoit, construit, gère et revend des villas avec piscine privée, "
@@ -71,7 +71,7 @@ def seseh(lang, url):
                             "Bail notarié de 30 + 30 ans, livraison au T3 2028, garantie de revenus de 7 % net par an pendant 36 mois.")
                            if fr else ("20 private-pool villas 300 m from Seseh beach, 8 minutes from Canggu, Bali. "
                             "Notarised 30 + 30 year leasehold, delivery Q3 2028, 7% net yearly income guarantee for 36 months."),
-            "image": SITE + "/og-image.jpg",
+            "image": SITE + "/og-sora.jpg",
             "offers": {"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": 149000 if fr else 167000,
                        "highPrice": 899000 if fr else 1009000, "offerCount": len(offers), "offers": offers}}
 
