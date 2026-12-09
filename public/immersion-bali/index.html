@@ -88,7 +88,11 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 #stage{position:absolute;inset:0}
 #map,#rt{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-#map .land{fill:#ECE8DF;stroke:#262626;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#stage{background:radial-gradient(120% 90% at 55% 35%,#9AD3DF,#3F93B0)}
+#map .land{fill:url(#landG);stroke:#fff;stroke-opacity:.75;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .glow2{fill:none;stroke:#C6ECE8;stroke-opacity:.28;stroke-width:22;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .glow{fill:none;stroke:#C6ECE8;stroke-opacity:.55;stroke-width:10;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .sandl{fill:none;stroke:#EFE2BD;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 #map .shade{fill:none;stroke:#DEDACF;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #indoL,#baliL{transition:opacity .5s}
 .hideIndo #indoL,.hideBali #baliL{opacity:0;visibility:hidden}
@@ -98,7 +102,7 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 #rt .road{stroke:#262626;stroke-width:1.5;stroke-dasharray:2 5;opacity:0;transition:opacity .6s}.g-bali #rt .road{opacity:1}@media(max-width:760px){#rt .road,#rt .car{display:none}}
 #rt .mv path{fill:#262626;stroke:none}#rt .mv{opacity:0;transition:opacity .5s}#rt .mv.show{opacity:1}
 #rt .flt{font:500 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;fill:#6E625A;opacity:0;transition:opacity .6s}.g-indo #rt .flt{opacity:1}
-#rt .fl{stroke:#A3968D;stroke-width:1.3;stroke-dasharray:3 6;opacity:0;transition:opacity .6s}
+#rt .fl{stroke:#fff;stroke-width:1.3;stroke-dasharray:3 6;opacity:0;transition:opacity .6s}
 .g-indo #rt .fl{opacity:1}.g-bali #rt .fl{opacity:.35}
 #ov{position:absolute;inset:0;pointer-events:none}
 .m{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s;will-change:transform}
@@ -106,20 +110,20 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .m .ln{position:absolute;left:0;bottom:8px;width:1px;height:26px;background:#262626}
 .m .lb{position:absolute;bottom:38px;left:0;transform:translateX(-50%);white-space:nowrap;font:500 11px/1.25 "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#262626;text-align:center}
 .m.b .ln{bottom:auto;top:8px}.m.b .lb{bottom:auto;top:38px}.m.h .ln{height:58px}.m.h .lb{bottom:70px}
-.m.t .ln{display:none}.m.t .lb{bottom:auto;top:8px;color:var(--label)}.m.t .dot{display:none}
-.m.big .lb{font:600 30px/1 eightly,Georgia,serif;letter-spacing:0;text-transform:none;top:14px;bottom:auto}
+.m.t .ln{display:none}.m.t .lb{bottom:auto;top:8px;color:#24423A;font-weight:600}.m.t .dot{display:none}
+.m.big .lb{color:#24423A;font:600 30px/1 eightly,Georgia,serif;letter-spacing:0;text-transform:none;top:14px;bottom:auto}
 .m.big .ln{display:none}
-.m.oc .lb{font:600 22px/1 eightly,Georgia,serif;letter-spacing:.02em;text-transform:none;color:var(--taupe)}.m.oc .dot,.m.oc .ln{display:none}
-.m.v .dot{background:none;box-shadow:none;width:0;height:0;border-radius:0;left:-6px;top:-9px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #A3968D;display:block}
+.m.oc .lb{font:600 22px/1 eightly,Georgia,serif;letter-spacing:.02em;text-transform:none;font-style:italic;color:#fff}.m.oc .dot,.m.oc .ln{display:none}
+.m.t.v .dot{display:block}.m.v .lb{left:18px;transform:none;top:-13px}.m.v .dot{width:24px;height:19px;left:-12px;top:-17px;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#B49C80 50%,#7E6A52 50%);clip-path:polygon(0 100%,43% 0,57% 0,100% 100%);filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 .m.pin .lb,.m.pin .ln{transition:opacity .5s}.m.pin:not(.on) .lb,.m.pin:not(.on) .ln{opacity:0}
 .m.on .lb{background:var(--sable);padding:7px 12px;border-radius:4px;font-weight:500;color:#262626;box-shadow:0 1px 3px rgba(38,38,38,.12)}
 .m.on .dot{width:12px;height:12px;left:-6px;top:-6px}
 .m.on .dot::after,.m.pulse .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #262626;animation:pl 2.2s ease-out infinite}
 @keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.m.xm{display:block}.m.om{display:none}@media(max-width:760px){.m.xm{display:none}.m.om{display:block}.m.t .lb{top:-7px;left:9px;transform:none}.m.oc .lb{bottom:auto;top:-9px}#rt .flt{display:none}}
+.m.xm{display:block}.m.om{display:none}@media(max-width:760px){#map .glow2{stroke-width:9}#map .glow{stroke-width:4}#map .sandl{stroke-width:2}.m.v .dot{transform:scale(.8)}.m.t.v .lb{left:14px;top:-12px}.m.xm{display:none}.m.om{display:block}.m.t .lb{top:-7px;left:9px;transform:none}.m.oc .lb{bottom:auto;top:-9px}#rt .flt{display:none}}
 .g-indo .s-indo,.g-bali .s-bali,.g-coast .s-coast,.g-d1 .s-d1,.g-d2 .s-d2{opacity:1}
 .hud{position:absolute;left:max(5vw,20px);right:max(5vw,20px);top:82px;display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);pointer-events:none;z-index:2}
-.hud b{font-weight:500;color:#262626}
+.hud b{font-weight:500;color:#262626}.hud span{background:rgba(249,248,244,.9);padding:4px 9px;border-radius:4px;color:#262626}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--label)}
 .cards{position:relative;margin-top:-100svh;z-index:3}
 .st{min-height:100svh;display:flex;align-items:center;padding:0 max(5vw,20px)}
@@ -144,7 +148,7 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .mnav{display:none}
 @media(max-width:760px){
 .story{height:auto;overflow:visible}
-.stick{position:sticky;top:56px;height:clamp(180px,25svh,230px);z-index:5;border-bottom:1px solid var(--lin);background:var(--creme)}
+.stick{position:sticky;top:56px;height:clamp(180px,25svh,230px);z-index:5;border-bottom:1px solid var(--lin);background:#3F93B0}
 .hud{top:8px;left:12px;right:auto;font-size:10px;letter-spacing:.16em}#coord{display:none}.hud #cap{background:rgba(249,248,244,.9);padding:4px 8px;border-radius:4px}.m .lb{font-size:9.5px;letter-spacing:.12em}.m .ln{height:16px}.m .lb{bottom:26px}.m.b .lb{top:26px}.m.h .ln{height:16px}.m.h .lb{bottom:26px}.m.t .lb{top:6px}.m.on .lb{padding:5px 9px}.m.big .lb{font-size:20px;top:8px}.m.oc .lb{font-size:15px}#rt .flt{font-size:9px}
 .cards{position:relative;margin:0;padding:22px 18px 40px 50px;z-index:1}
 .cards::before{content:"";position:absolute;left:25px;top:30px;bottom:40px;width:2px;background:var(--lin)}
@@ -382,9 +386,13 @@ function dOf(g){const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;ret
 function add(parent,d,cls,extra){const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('class',cls);for(const k in extra||{})e.setAttribute(k,extra[k]);parent.appendChild(e)}
 Promise.all([fetch('/immersion-bali/indo.json').then(r=>r.json()),fetch('/immersion-bali/bali.json').then(r=>r.json())]).then(([a,b])=>{
  const iL=document.getElementById('indoL'),bL=document.getElementById('baliL'),di=dOf(a),db=dOf(b);
- add(iL,di,'land');
+ const HL=[[114.62,-8.2,.25,.12],[115.16,-8.28,.22,.105],[115.375,-8.242,.16,.105],[115.508,-8.343,.145,.125]];
+ document.getElementById('map').insertAdjacentHTML('afterbegin','<defs><linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB46F"/><stop offset=".6" stop-color="#A9D18E"/></linearGradient><radialGradient id="hillG"><stop offset="0" stop-color="#4F8650" stop-opacity=".9"/><stop offset="1" stop-color="#4F8650" stop-opacity="0"/></radialGradient><clipPath id="bclip"><path d="'+db+'"/></clipPath></defs>');
+ add(iL,di,'glow2');add(iL,di,'glow');add(iL,di,'sandl');add(iL,di,'land');
  
- add(bL,db,'land');
+ add(bL,db,'glow2');add(bL,db,'glow');add(bL,db,'sandl');add(bL,db,'land');
+ const hg=document.createElementNS(NS,'g');hg.setAttribute('clip-path','url(#bclip)');bL.appendChild(hg);
+ HL.forEach(([lo,la,rx,ry])=>{const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',X(lo));e.setAttribute('cy',Y(la));e.setAttribute('rx',rx);e.setAttribute('ry',ry);e.setAttribute('fill','url(#hillG)');hg.appendChild(e)});
  document.getElementById('load').remove();
 }).catch(()=>{document.getElementById('load').textContent='Carte indisponible pour le moment'});
 capEl.innerHTML='<b>Indonésie</b>';
