@@ -116,7 +116,7 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .m.on .dot{width:12px;height:12px;left:-6px;top:-6px}
 .m.on .dot::after,.m.pulse .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #262626;animation:pl 2.2s ease-out infinite}
 @keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.m.xm{display:block}@media(max-width:760px){.m.xm{display:none}}
+.m.xm{display:block}.m.om{display:none}@media(max-width:760px){.m.xm{display:none}.m.om{display:block}.m.t .lb{top:-7px;left:9px;transform:none}.m.oc .lb{bottom:auto;top:-9px}#rt .flt{display:none}}
 .g-indo .s-indo,.g-bali .s-bali,.g-coast .s-coast,.g-d1 .s-d1,.g-d2 .s-d2{opacity:1}
 .hud{position:absolute;left:max(5vw,20px);right:max(5vw,20px);top:82px;display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);pointer-events:none;z-index:2}
 .hud b{font-weight:500;color:#262626}
@@ -144,8 +144,8 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .mnav{display:none}
 @media(max-width:760px){
 .story{height:auto;overflow:visible}
-.stick{position:sticky;top:56px;height:24svh;z-index:5;border-bottom:1px solid var(--lin);background:var(--creme)}
-.hud{top:8px;font-size:10px}
+.stick{position:sticky;top:56px;height:clamp(180px,25svh,230px);z-index:5;border-bottom:1px solid var(--lin);background:var(--creme)}
+.hud{top:8px;left:12px;right:auto;font-size:10px;letter-spacing:.16em}#coord{display:none}.hud #cap{background:rgba(249,248,244,.9);padding:4px 8px;border-radius:4px}.m .lb{font-size:9.5px;letter-spacing:.12em}.m .ln{height:16px}.m .lb{bottom:26px}.m.b .lb{top:26px}.m.h .ln{height:16px}.m.h .lb{bottom:26px}.m.t .lb{top:6px}.m.on .lb{padding:5px 9px}.m.big .lb{font-size:20px;top:8px}.m.oc .lb{font-size:15px}#rt .flt{font-size:9px}
 .cards{position:relative;margin:0;padding:22px 18px 40px 50px;z-index:1}
 .cards::before{content:"";position:absolute;left:25px;top:30px;bottom:40px;width:2px;background:var(--lin)}
 #tlp{position:absolute;left:25px;top:30px;width:2px;height:0;background:var(--ink);transition:height .15s linear}
@@ -285,19 +285,24 @@ const MK=[
  {t:'Océan Indien',lo:115.45,la:-8.95,c:'oc s-bali xm'},
  ...[['Pererenan',115.125,-8.625],['Canggu',115.138,-8.648],['Seminyak',115.162,-8.69]].map(l=>({t:l[0],lo:l[1],la:l[2],c:'t s-coast'})),
  {t:'Seseh',lo:115.11,la:-8.645,c:'on s-coast'},
- {t:'Océan Indien',lo:115.095,la:-8.69,c:'oc s-coast'},
+ {t:'Océan Indien',lo:115.095,la:-8.69,c:'oc s-coast xm'},{t:'Océan Indien',lo:115.112,la:-8.735,c:'oc s-coast om'},
  ...Object.entries(P).map(([k,p])=>({k,t:p[0],lo:p[1],la:p[2],c:'pin '+p[3]+' s-d'+p[4]}))
 ];
 const V={indo:[118,-2.2,50],bali:[115.16,-8.43,1.7],coast:[115.12,-8.655,.2],d1:[115.129,-8.632,.11],d2:[115.166,-8.698,.055],coast2:[115.15,-8.67,.16]};
 const ST=[
  {v:'indo',c:'Indonésie'},{v:'bali',c:'Bali'},{v:'coast',c:'Côte ouest'},{v:'coast',c:'Votre programme'},
- {v:'coast',g:'d1',c:'Jour 1'},{v:'d1',c:'Jour 1 · 9h',a:'th'},{v:'d1',c:'Jour 1 · 10h',a:'ed'},{v:'d1',c:'Jour 1 · 13h',a:'ch'},{v:'d1',c:'Jour 1 · après-midi',a:'pa'},{v:'d1',c:'Jour 1 · soir',a:'gi'},
+ {v:'coast',m:'d1w',g:'d1',c:'Jour 1'},{v:'d1',c:'Jour 1 · 9h',a:'th'},{v:'d1',c:'Jour 1 · 10h',a:'ed'},{v:'d1',c:'Jour 1 · 13h',a:'ch'},{v:'d1',c:'Jour 1 · après-midi',a:'pa'},{v:'d1',c:'Jour 1 · soir',a:'gi'},
  {v:'coast2',g:'d2',c:'Jour 2'},{v:'d2',c:'Jour 2 · 9h',a:'vl'},{v:'d2',c:'Jour 2 · midi',a:'mo'},{v:'d2',c:'Jour 2 · après-midi',a:'su'}
 ];
 const SEG=[['th','ed',6],['ed','ch',7],['ch','pa',8],['pa','gi',9],['vl','mo',12],['mo','su',13]];
 const ROAD=[[115.167,-8.748],[115.172,-8.722],[115.166,-8.70],[115.158,-8.682],[115.146,-8.664],[115.135,-8.652],[115.122,-8.648],[115.11,-8.645]].map(p=>[X(p[0]),Y(p[1])]);
 const RL=[0];for(let i=1;i<ROAD.length;i++)RL.push(RL[i-1]+Math.hypot(ROAD[i][0]-ROAD[i-1][0],ROAD[i][1]-ROAD[i-1][1]));
-const MOB=innerWidth<=760,VM={bali:[115.14,-8.4,1.22]};const toU=v=>[X(v[0]),Y(v[1]),v[2]*KX];
+const MOB=innerWidth<=760;
+// [lon min, lon max, lat nord, lat sud, marge haut, droite, bas, gauche en px]
+const MB={indo:[95.5,140.5,5.5,-10.5,30,14,8,14],bali:[114.43,115.71,-8.06,-8.85,34,18,14,18],coast:[115.095,115.19,-8.6,-8.755,34,24,14,24],
+ d1w:[115.108,115.155,-8.605,-8.66,40,28,20,28],d1:[115.112,115.15,-8.609,-8.654,58,30,52,30],coast2:[115.148,115.183,-8.682,-8.712,40,30,20,30],d2:[115.159,115.175,-8.689,-8.707,58,50,56,50]};
+function fitB(b){const[l0,l1,n,sd,t,r,bt,lf]=b,x0=X(l0),x1=X(l1),y0=Y(n),y1=Y(sd),s=Math.min((W-lf-r)/(x1-x0),(H-t-bt)/(y1-y0)),px=(lf+W-r)/2,py=(t+H-bt)/2;return[(x0+x1)/2-(px-ox)/s,(y0+y1)/2-(py-oy)/s,W/s]}
+const tgt=S=>MOB&&W?fitB(MB[S.m||S.v]):toU(V[S.v]);const toU=v=>[X(v[0]),Y(v[1]),v[2]*KX];
 
 // markers: built once
 const mEls=MK.map(m=>{const d=document.createElement('div');d.className='m '+m.c;d.innerHTML='<span class="ln"></span><span class="dot"></span><span class="lb"></span>';d.lastChild.textContent=m.t;ov.appendChild(d);m.el=d;m.x=X(m.lo);m.y=Y(m.la);return m});
@@ -312,8 +317,8 @@ function runMove(k){if(reduce){if(k==='p')MP=1;else MC=1;movers();return}const t
 const segs=SEG.map(([a,b,s])=>({a:byKey[a],b:byKey[b],s,d:P[a][4],el:mk('path',{class:'r',pathLength:1})}));
 
 let W=0,H=0,cam=toU(V.indo),tw=null,st=-1,ox=0,oy=0,prevSt=-1;
-function fit(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;ox=W>760?W*.6:W/2;oy=W>760?H*.5:H*.55;apply()}
-const q=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${((a[0]+b[0])/2-dy*.14).toFixed(1)} ${((a[1]+b[1])/2+dx*.14).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+function fit(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;ox=W>760?W*.6:W/2;oy=W>760?H*.5:H/2;if(MOB&&st>=0&&W){tw=null;cam=tgt(ST[st])}apply()}
+const q=(a,b)=>{const k=MOB?0:1,dx=(b[0]-a[0])*k,dy=(b[1]-a[1])*k;return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${((a[0]+b[0])/2-dy*.14).toFixed(1)} ${((a[1]+b[1])/2+dx*.14).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
 let shownIndo=null,shownBali=null;
 function apply(){
  if(!W)return;
@@ -368,7 +373,7 @@ function set(i){
  for(const k in byKey)byKey[k].el.classList.toggle('on',k===S.a);
  for(const g of segs){const vis=g.d===(G==='d1'?1:G==='d2'?2:0);g.el.classList.toggle('vis',vis);g.el.classList.toggle('drawn',vis&&i>=g.s)}
  movers();
- const to=toU(MOB&&VM[S.v]?VM[S.v]:V[S.v]);
+ const to=tgt(S);
  if(reduce){cam=to;tw=null;apply();return}
  const it=izoom(cam,to);tw={i:it,s:performance.now(),d:Math.min(3200,Math.max(1500,it.duration*1.1))};if(!raf)raf=requestAnimationFrame(frame);
 }
@@ -389,15 +394,15 @@ function updNav(){if(!nx)return;pv.disabled=st<=0;cnt.innerHTML=(st+1)+' / '+NST
 let seen=false;
 if(!MOB)document.querySelectorAll('.st').forEach(e=>sio.observe(e));
 else{
- const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.s)}),{rootMargin:'-58% 0px -38% 0px'});
+ const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.s)}),{rootMargin:'-37% 0px -58% 0px'});
  document.querySelectorAll('.st').forEach(e=>mio.observe(e));
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;if(st===0)runMove('p')}}),{threshold:.15}).observe(story);
  const cz=document.querySelector('.cards'),tlp=document.getElementById('tlp');let lraf=0;
- const line=()=>{lraf=0;const r=cz.getBoundingClientRect();tlp.style.height=Math.max(0,Math.min(r.height-70,innerHeight*.6-r.top-30))+'px'};
+ const line=()=>{lraf=0;const r=cz.getBoundingClientRect();tlp.style.height=Math.max(0,Math.min(r.height-70,innerHeight*.39-r.top-30))+'px'};
  addEventListener('scroll',()=>{if(!lraf)lraf=requestAnimationFrame(line)},{passive:true});line();
 }
 const mro=new ResizeObserver(fit);mro.observe(stage);
-set(0);cam=toU(V.indo);tw=null;fit();
+fit();set(0);cam=tgt(ST[0]);tw=null;fit();
 const hd=document.getElementById('top');let solid=false;addEventListener('scroll',()=>{const s=scrollY>40;if(s!==solid){solid=s;hd.classList.toggle('solid',s)}},{passive:true});
 const wa=document.getElementById('wa');new IntersectionObserver(es=>es.forEach(e=>wa.classList.toggle('inv',e.isIntersecting))).observe(document.querySelector('.final'));
 }
