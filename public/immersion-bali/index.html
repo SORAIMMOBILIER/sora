@@ -143,28 +143,25 @@ header.solid{background:rgba(249,248,244,.96);color:var(--ink);box-shadow:0 1px 
 .st.long{min-height:210svh;align-items:flex-start}.st.long .cd{position:sticky;top:26svh}
 .mnav{display:none}
 @media(max-width:760px){
-.story{height:100svh;height:100dvh;overflow:hidden;touch-action:pan-y}
-.stick{position:absolute;inset:0;height:auto}
-.hud{top:72px}
-.cards{position:absolute;left:12px;right:12px;bottom:12px;margin:0;z-index:4}
-.st,.st.first,.st.long{display:none;min-height:0;padding:0}
-.st.on{display:block}
-.st .cd,.st.long .cd,.cd.wide{position:relative;top:auto;width:auto;opacity:1;transform:none;padding:16px 16px 14px;animation:sin .45s cubic-bezier(.2,.7,.2,1)}
-.story.back .st.on .cd{animation-name:sinb}
-@keyframes sin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
-@keyframes sinb{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
-.tl li{grid-template-columns:6.5em 1fr;padding:7px 0;font-size:13.5px}.cd h2{font-size:26px}.cd h3{font-size:20px}.cd p{font-size:14px;margin-top:8px;line-height:1.5}.cd img{aspect-ratio:16/7;margin-top:10px}.cd .pair{margin-top:10px}.cd .pair img{aspect-ratio:auto;height:78px}
-.mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.mnav button{font:500 15px "Hanken Grotesk",sans-serif;border:0;border-radius:999px;min-height:46px;cursor:pointer}
-#pv{width:46px;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(38,38,38,.12)}
-#pv:disabled{opacity:.35}
-#nx{flex:1;max-width:220px;background:var(--ink);color:var(--creme);padding:0 18px}
-#nx.pulse{animation:nxp 1.8s ease-in-out infinite}
-@keyframes nxp{0%,100%{box-shadow:0 0 0 0 rgba(38,38,38,.35)}50%{box-shadow:0 0 0 8px rgba(38,38,38,0)}}
-.cnt{font-size:12px;letter-spacing:.12em;color:var(--label);text-align:center;line-height:1.3}
-.cnt small{display:block;font-size:10px;letter-spacing:.04em}
-body.instory .wa{opacity:0;pointer-events:none}
+.story{height:auto;overflow:visible}
+.stick{position:sticky;top:56px;height:34svh;z-index:5;border-bottom:1px solid var(--lin);background:var(--creme)}
+.hud{top:8px;font-size:10px}
+.cards{position:relative;margin:0;padding:22px 18px 40px 50px;z-index:1}
+.cards::before{content:"";position:absolute;left:25px;top:30px;bottom:40px;width:2px;background:var(--lin)}
+#tlp{position:absolute;left:25px;top:30px;width:2px;height:0;background:var(--ink);transition:height .15s linear}
+.st,.st.first,.st.long{display:block;min-height:0;padding:0 0 34px;position:relative}
+.st::before{content:"";position:absolute;left:-30px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--creme);border:2px solid var(--taupe);box-sizing:border-box;transition:all .4s;z-index:1}
+.st.gone::before{background:var(--ink);border-color:var(--ink)}
+.st.on::before{background:var(--sable);border-color:var(--ink);box-shadow:0 0 0 5px rgba(223,194,137,.45)}
+.st .cd,.st.long .cd,.cd.wide{position:static;width:auto;opacity:.45;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1);padding:0;background:none;box-shadow:none;border-radius:0}
+.st.gone .cd{opacity:.85;transform:none}.st.on .cd{opacity:1;transform:none}
+.cd.dayc,.cd.prog{background:var(--ink);padding:18px 16px;border-radius:4px}
+.cd.key{background:#fff;padding:16px;border-radius:4px}
+.cd h2{font-size:25px}.cd h3{font-size:20px}.cd p{font-size:15px;margin-top:8px;line-height:1.55}.cd img{aspect-ratio:16/9;margin-top:12px}.cd .pair{margin-top:12px}.cd .pair img{aspect-ratio:4/3;height:auto}
+.tl li{grid-template-columns:6.5em 1fr;padding:7px 0;font-size:13.5px}
+.mnav{display:none}
 }
+
 </style>
 <section class="story g-indo" id="voyage">
  <div class="stick">
@@ -193,6 +190,7 @@ body.instory .wa{opacity:0;pointer-events:none}
   <div class="st" data-s="11"><div class="cd wide"><span class="t">9h</span><h3>Votre villa, pensée avec vous</h3><p>Petit-déjeuner chez Vienna Lux, l'atelier qui conçoit et réalise nos villas, de l'architecture aux intérieurs. Entrez dans les coulisses d'un savoir-faire exigeant, puis composez la vôtre avec notre architecte d'intérieur.</p><div class="pair"><img src="/immersion-bali/img/int-chambre.webp" alt="Chambre d'une villa de Seseh Sunset Villas" loading="lazy" decoding="async"><img src="/immersion-bali/img/int-sdb.webp" alt="Salle de bain d'une villa de Seseh Sunset Villas" loading="lazy" decoding="async"></div></div></div>
   <div class="st" data-s="12"><div class="cd key"><span class="t">Midi · Temps fort</span><h3>Déjeuner avec une avocate française indépendante</h3><p>Juridique, fiscalité, transmission : autour de la table, une avocate française indépendante répond à chacune de vos questions. À vos côtés, <strong class="hl">des investisseurs qui ont déjà franchi le pas</strong> partagent leur expérience, en toute transparence.</p></div></div>
   <div class="st" data-s="13"><div class="cd"><span class="t">Après-midi</span><h3>L'océan, à votre façon</h3><p>Au choix : une initiation au surf sur la plage de Seminyak, ou un moment de détente au Kanoa, face à l'océan. Votre chauffeur privé vous raccompagne ensuite.</p></div></div>
+ <div id="tlp"></div>
  <div class="mnav"><button id="pv" type="button" aria-label="Étape précédente">‹</button><div class="cnt" id="cnt">1 / 14</div><button id="nx" type="button" class="pulse">Suivant ›</button></div>
  </div>
 </section>
@@ -314,7 +312,7 @@ function runMove(k){if(reduce){if(k==='p')MP=1;else MC=1;movers();return}const t
 const segs=SEG.map(([a,b,s])=>({a:byKey[a],b:byKey[b],s,d:P[a][4],el:mk('path',{class:'r',pathLength:1})}));
 
 let W=0,H=0,cam=toU(V.indo),tw=null,st=-1,ox=0,oy=0,prevSt=-1;
-function fit(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;ox=W>760?W*.6:W/2;oy=W>760?H*.5:H*.27;apply()}
+function fit(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;ox=W>760?W*.6:W/2;oy=W>760?H*.5:H*.55;apply()}
 const q=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${((a[0]+b[0])/2-dy*.14).toFixed(1)} ${((a[1]+b[1])/2+dx*.14).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
 let shownIndo=null,shownBali=null;
 function apply(){
@@ -364,7 +362,7 @@ function set(i){
  if(i===st)return;st=i;const S=ST[i];
  capEl.firstChild.textContent=S.c;
  const G=S.g||S.v;story.className='story g-'+(G==='coast2'?'coast':G)+(shownIndo?' hideIndo':'')+(shownBali?' hideBali':'')+(inv?' inview':'');
- if(MOB){if(S.v==='indo'&&seen)runMove('p');if(S.v==='bali'&&i===1)runMove('c');updNav()}
+ if(MOB){if(S.v==='indo'&&seen)runMove('p');if(S.v==='bali')runMove('c')}
  story.classList.toggle('back',i<prevSt);prevSt=i;
  document.querySelectorAll('.st').forEach(e=>{const k=+e.dataset.s;e.classList.toggle('on',k===i);e.classList.toggle('gone',k<i)});
  for(const k in byKey)byKey[k].el.classList.toggle('on',k===S.a);
@@ -391,13 +389,12 @@ function updNav(){if(!nx)return;pv.disabled=st<=0;cnt.innerHTML=(st+1)+' / '+NST
 let seen=false;
 if(!MOB)document.querySelectorAll('.st').forEach(e=>sio.observe(e));
 else{
- nx.addEventListener('click',()=>{if(st<NST-1)set(st+1);else document.querySelector('.gal').scrollIntoView({behavior:reduce?'auto':'smooth'})});
- pv.addEventListener('click',()=>{if(st>0)set(st-1)});
- let sx=0,sy=0;const cz=document.querySelector('.cards');
- cz.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
- cz.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&st<NST-1)set(st+1);else if(dx>0&&st>0)set(st-1)}},{passive:true});
- new IntersectionObserver(es=>es.forEach(e=>{document.body.classList.toggle('instory',e.isIntersecting);if(e.isIntersecting&&!seen){seen=true;if(st===0)runMove('p')}}),{threshold:.6}).observe(story);
- updNav();
+ const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.s)}),{rootMargin:'-58% 0px -38% 0px'});
+ document.querySelectorAll('.st').forEach(e=>mio.observe(e));
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;if(st===0)runMove('p')}}),{threshold:.15}).observe(story);
+ const cz=document.querySelector('.cards'),tlp=document.getElementById('tlp');let lraf=0;
+ const line=()=>{lraf=0;const r=cz.getBoundingClientRect();tlp.style.height=Math.max(0,Math.min(r.height-70,innerHeight*.6-r.top-30))+'px'};
+ addEventListener('scroll',()=>{if(!lraf)lraf=requestAnimationFrame(line)},{passive:true});line();
 }
 const mro=new ResizeObserver(fit);mro.observe(stage);
 set(0);cam=toU(V.indo);tw=null;fit();
